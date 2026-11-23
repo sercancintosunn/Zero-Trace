@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,16 +24,16 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 ReadMoveDirection()
     {
-        Keyboard keybord = Keyboard.current;
+        Keyboard keyboard = Keyboard.current;
 
-        if (keybord == null) return Vector2.zero;
+        if (keyboard == null) return Vector2.zero;
 
         Vector2 direction = Vector2.zero;
 
-        if (keybord.aKey.isPressed || keybord.leftArrowKey.isPressed) direction.x -= 1f;
-        if (keybord.dKey.isPressed || keybord.rightArrowKey.isPressed) direction.x += 1f;
-        if (keybord.wKey.isPressed || keybord.upArrowKey.isPressed) direction.y += 1f;
-        if (keybord.sKey.isPressed || keybord.downArrowKey.isPressed) direction.y -= 1f;
+        if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) direction.x -= 1f;
+        if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) direction.x += 1f;
+        if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) direction.y += 1f;
+        if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) direction.y -= 1f;
 
         return direction.normalized;
         
