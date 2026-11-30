@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 517746201908647923}
   - component: {fileID: 1677481930709492600}
   - component: {fileID: 6483895629233931643}
+  - component: {fileID: 6023386960143444414}
   m_Layer: 0
   m_Name: Key
   m_TagString: Untagged
@@ -142,4 +143,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34c97580ea7b49d48a2dd067d3e9da61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyCollectible
+  itemType: 0
+  amount: 1
+--- !u!114 &6023386960143444414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8710103813062402769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bdbaaea081ea1340bde3bdf9bd7da95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlight
   highlightColor: {r: 1, g: 1, b: 1, a: 1}
