@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LevelDatabase
   m_EditorClassIdentifier: Assembly-CSharp::LevelDatabase
   levels:
-  - sceneName: PrototipBolum
+  - sceneName: Bolum1_Cline
     displayName: "Cline Geli\u015Ftirme Tesisi"
     accentColor: {r: 0.3, g: 1, b: 0.5, a: 1}
   - sceneName: 
