@@ -62,7 +62,7 @@ public class SecurityCamera : MonoBehaviour, IDetector
         alertTimer -= dt;
 
         bool hidden = playerHiding != null && playerHiding.IsHidden;
-        bool seesPlayer = !hidden && sensor.CanSee(playerBody);
+        bool seesPlayer = !hidden && !CheckpointManager.PlayerProtected && sensor.CanSee(playerBody);
 
         if (seesPlayer)
         {

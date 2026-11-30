@@ -13,7 +13,7 @@ public class Pickup : MonoBehaviour, IInteractable
         if (!player.TryGetComponent(out PlayerInventory inventory)) return;
 
         inventory.Add(itemType, amount);
-        Debug.Log($"{itemType} alındı. Toplam: {inventory.GetCount(itemType)}");
+        ScreenMessage.Show($"{itemType.DisplayName()} alındı ({inventory.GetCount(itemType)})");
         Destroy(gameObject);
     }
 }

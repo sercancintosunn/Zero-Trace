@@ -27,7 +27,7 @@ public class PlayerController : MonoBehaviour
     {
         Keyboard keyboard = Keyboard.current;
         IsSneaking = keyboard != null && (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed);
-        moveDirection = CanMove ? ReadMoveDirection() : Vector2.zero;
+        moveDirection = CanMove && GameManager.InputAllowed ? ReadMoveDirection() : Vector2.zero;
     }
 
     private void FixedUpdate()

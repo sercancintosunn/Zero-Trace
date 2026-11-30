@@ -40,6 +40,10 @@ public class GuardAI : MonoBehaviour, IDetector
     [Tooltip("Ses ile muhafız arasında duvar varsa duyma mesafesi bu oranla çarpılır.")]
     [SerializeField, Range(0f, 1f)] private float wallMuffle = 0.5f;
     [SerializeField, Min(0f)] private float investigateSpeed = 2.6f;
+    [Tooltip("Ses duyunca sesin geldiği yerin bu kadar ötesine kadar yürür (oyuncu arkasından geçebilsin).")]
+    [SerializeField, Min(0f)] private float noiseOvershoot = 5f;
+    [Tooltip("Sese bakmaya gidince orada etrafına bakınma süresi.")]
+    [SerializeField, Min(0f)] private float noiseSearchDuration = 8f;
     [Tooltip("Kamera alarmına bu mesafedeki muhafızlar koşar.")]
     [SerializeField, Min(0f)] private float alarmResponseRadius = 14f;
 
@@ -156,7 +160,9 @@ public class GuardAI : MonoBehaviour, IDetector
         if (!hidden) knowsHidingSpot = false;
         wasHidden = hidden;
 
-        bool sees = hidden ? knowsHidingSpot : sensor.CanSee(playerBody);
+        bool sees;
+        if (CheckpointManager.PlayerProtected) sees = false; // doğuş koruması
+        else sees = hidden ? knowsHidingSpot : sensor.CanSee(playerBody);
         seenLastFrame = sees;
         return sees;
     }
@@ -168,10 +174,19 @@ public class GuardAI : MonoBehaviour, IDetector
         if (CurrentState == State.Chase || CurrentState == State.Suspicious) return;
 
         float hearing = radius * hearingMultiplier;
-        if (!GridPathfinder.HasClearPath(body.position, position, 0.05f)) hearing *= wallMuffle;
-        if (Vector2.Distance(body.position, position) > hearing) return;
+        float distance = Vector2.Distance(body.position, position);
+        if (distance > hearing) return;
 
-        StartInvestigate(position, investigateSpeed);
+        // Arada duvar varsa: ses açık kapı ve geçitlerden dolaşarak gelebiliyorsa duyulur;
+        // yoksa duvarın içinden sadece kısıtlı mesafede (wallMuffle) duyulur.
+        if (!GridPathfinder.HasClearPath(body.position, position, 0.05f))
+        {
+            bool throughWall = distance <= hearing * wallMuffle;
+            bool aroundWall = !throughWall && GridPathfinder.PathLength(body.position, position, 0.2f) <= hearing;
+            if (!throughWall && !aroundWall) return;
+        }
+
+        StartInvestigate(OvershootTarget(position), investigateSpeed, noiseSearchDuration);
     }
 
     private void OnAlarm(Vector2 position)
@@ -179,15 +194,49 @@ public class GuardAI : MonoBehaviour, IDetector
         if (CurrentState == State.Chase) return;
         if (Vector2.Distance(body.position, position) > alarmResponseRadius) return;
 
-        StartInvestigate(position, chaseSpeed);
+        StartInvestigate(position, chaseSpeed, searchDuration);
     }
 
-    private void StartInvestigate(Vector2 position, float speed)
+    private void StartInvestigate(Vector2 position, float speed, float searchTime)
     {
         investigatePosition = position;
         currentInvestigateSpeed = speed;
+        currentSearchDuration = searchTime;
         path.Clear();
         ChangeState(State.Investigate);
+    }
+
+    private static readonly float[] OvershootAngles = { 0f, 25f, -25f, 50f, -50f, 75f, -75f };
+
+    /// <summary>
+    /// Sesin geldiği noktanın, muhafızdan bakınca ötesindeki bir hedef. Önce tam ötesine bakar;
+    /// orada duvar varsa yanlara açılarak denenen yönlerden en uzağa gidilebileni seçer.
+    /// Böylece muhafız bir duvara takılmadan odadan iyice uzaklaşır.
+    /// </summary>
+    private Vector2 OvershootTarget(Vector2 noisePosition)
+    {
+        Vector2 direction = noisePosition - body.position;
+        if (noiseOvershoot <= 0f || direction.sqrMagnitude < 0.01f) return noisePosition;
+
+        float baseAngle = VisionSensor.Angle(direction);
+        Vector2 best = noisePosition;
+        float bestExtra = 0f;
+
+        foreach (float offset in OvershootAngles)
+        {
+            Vector2 dir = VisionSensor.Direction(baseAngle + offset);
+            for (float extra = noiseOvershoot; extra > bestExtra + 0.25f; extra -= 0.5f)
+            {
+                Vector2 candidate = noisePosition + dir * extra;
+                if (!GridPathfinder.HasClearPath(noisePosition, candidate, agentRadius)) continue;
+
+                best = candidate;
+                bestExtra = extra;
+                break;
+            }
+            if (bestExtra >= noiseOvershoot - 0.25f) break; // tam mesafe bulundu
+        }
+        return best;
     }
 
     private void UpdateInvestigate(bool seesPlayer)
@@ -200,7 +249,7 @@ public class GuardAI : MonoBehaviour, IDetector
 
         if (MoveTo(investigatePosition, currentInvestigateSpeed))
         {
-            stateTimer = searchDuration;
+            stateTimer = currentSearchDuration;
             startFacingForSearch = sensor.FacingAngle;
             ChangeState(State.Search, keepTimer: true);
         }
@@ -268,6 +317,7 @@ public class GuardAI : MonoBehaviour, IDetector
         bool arrived = MoveTo(lastKnownPlayerPosition, chaseSpeed);
         if (!seesPlayer && arrived)
         {
+            currentSearchDuration = searchDuration;
             stateTimer = searchDuration;
             startFacingForSearch = sensor.FacingAngle;
             ChangeState(State.Search, keepTimer: true);
@@ -275,6 +325,7 @@ public class GuardAI : MonoBehaviour, IDetector
     }
 
     private float startFacingForSearch;
+    private float currentSearchDuration;
 
     private void UpdateSearch(bool seesPlayer)
     {
@@ -287,7 +338,7 @@ public class GuardAI : MonoBehaviour, IDetector
         }
 
         stateTimer -= Time.fixedDeltaTime;
-        float elapsed = searchDuration - stateTimer;
+        float elapsed = currentSearchDuration - stateTimer;
         sensor.FacingAngle = startFacingForSearch + Mathf.Sin(elapsed * 2.2f) * 90f;
 
         if (stateTimer <= 0f)

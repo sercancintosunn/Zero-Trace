@@ -18,11 +18,11 @@ public class DoorController : MonoBehaviour, IInteractable
         bool unlocked = consumeItem ? inventory.TryUse(requiredItem) : inventory.Has(requiredItem);
         if (!unlocked)
         {
-            Debug.Log($"Kapı kilitli: {requiredItem} gerekli.");
+            ScreenMessage.Show($"Kapı kilitli: {requiredItem.DisplayName()} gerekli.");
             return;
         }
 
-        Debug.Log($"Kapı açıldı. Kalan {requiredItem}: {inventory.GetCount(requiredItem)}");
+        ScreenMessage.Show("Kapı açıldı.");
         Open();
     }
 

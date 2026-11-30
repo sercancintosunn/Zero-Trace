@@ -3,15 +3,24 @@ using UnityEngine;
 /// <summary>
 /// Oyuncu yakalanınca onu son kontrol noktasına ışınlar.
 /// Toplanan eşyalar ve açılan kapılar korunur (tasarım kararı).
+/// Doğduktan sonra kısa bir süre muhafızlar ve kameralar oyuncuyu göremez (oyuncu yanıp söner).
 /// </summary>
 public class CheckpointManager : MonoBehaviour
 {
     public static CheckpointManager Instance { get; private set; }
 
+    [Tooltip("Doğduktan sonra görünmez olunan süre (saniye).")]
+    [SerializeField, Min(0f)] private float spawnProtection = 1.5f;
+
     private Rigidbody2D playerBody;
+    private SpriteRenderer playerSprite;
     private Vector2 respawnPoint;
+    private float protectedUntil;
 
     public Vector2 RespawnPoint => respawnPoint;
+
+    /// <summary>Oyuncu doğuş korumasında mı? Sahnede CheckpointManager yoksa false.</summary>
+    public static bool PlayerProtected => Instance != null && Time.time < Instance.protectedUntil;
 
     private void Awake()
     {
@@ -22,6 +31,7 @@ public class CheckpointManager : MonoBehaviour
             enabled = false;
             return;
         }
+        playerSprite = player.GetComponent<SpriteRenderer>();
         respawnPoint = playerBody.position;
     }
 
@@ -43,9 +53,20 @@ public class CheckpointManager : MonoBehaviour
 
     private void Respawn()
     {
-        Debug.Log("TESPİT EDİLDİN! Son kontrol noktasına dönülüyor.");
+        ScreenMessage.Show("TESPİT EDİLDİN! Son kontrol noktasına dönülüyor.", new Color(1f, 0.3f, 0.3f));
         playerBody.transform.position = respawnPoint;
         playerBody.position = respawnPoint;
         playerBody.linearVelocity = Vector2.zero;
+        protectedUntil = Time.time + spawnProtection;
+    }
+
+    private void Update()
+    {
+        if (playerSprite == null) return;
+
+        bool blinking = PlayerProtected;
+        Color color = playerSprite.color;
+        color.a = blinking ? (Mathf.Repeat(Time.time * 8f, 1f) < 0.5f ? 0.3f : 1f) : 1f;
+        playerSprite.color = color;
     }
 }

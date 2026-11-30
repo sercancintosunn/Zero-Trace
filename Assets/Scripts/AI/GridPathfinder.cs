@@ -81,6 +81,23 @@ public static class GridPathfinder
         return false;
     }
 
+    private static readonly List<Vector2> lengthPath = new List<Vector2>();
+
+    /// <summary>Duvarları dolaşarak ölçülen yol uzunluğu; yol yoksa float.PositiveInfinity.</summary>
+    public static float PathLength(Vector2 start, Vector2 goal, float agentRadius)
+    {
+        if (!FindPath(start, goal, agentRadius, lengthPath)) return float.PositiveInfinity;
+
+        float length = 0f;
+        Vector2 previous = start;
+        foreach (Vector2 point in lengthPath)
+        {
+            length += Vector2.Distance(previous, point);
+            previous = point;
+        }
+        return length;
+    }
+
     /// <summary>İki nokta arasında, verilen yarıçaptaki bir ajan için duvar yoksa true.</summary>
     public static bool HasClearPath(Vector2 from, Vector2 to, float agentRadius)
     {

@@ -25,6 +25,9 @@ public class PlayerInteraction : MonoBehaviour
 
     private void Update()
     {
+        // Hack ekranı açıkken ya da bölüm bittiyse E başka bir şeyi tetiklemesin.
+        if (!GameManager.InputAllowed) return;
+
         Keyboard keyboard = Keyboard.current;
 
         // Saklanırken fizik kapalı olduğu için yakındaki liste güncellenmez; E sadece dolaptan çıkarır.
