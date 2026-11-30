@@ -16,12 +16,28 @@ public class PlayerInteraction : MonoBehaviour
     /// <summary>Şu an seçili obje (HUD'da "E - Aç" gibi ipucu göstermek için).</summary>
     public IInteractable Focused { get; private set; }
 
+    private PlayerHiding hiding;
+
+    private void Awake()
+    {
+        hiding = GetComponent<PlayerHiding>();
+    }
+
     private void Update()
     {
+        Keyboard keyboard = Keyboard.current;
+
+        // Saklanırken fizik kapalı olduğu için yakındaki liste güncellenmez; E sadece dolaptan çıkarır.
+        if (hiding != null && hiding.IsHidden)
+        {
+            SetFocus(null);
+            if (keyboard != null && keyboard.eKey.wasPressedThisFrame) hiding.Unhide();
+            return;
+        }
+
         nearby.RemoveAll(c => c == null || !c.isActiveAndEnabled);
         SetFocus(FindClosest());
 
-        Keyboard keyboard = Keyboard.current;
         if (Focused == null || keyboard == null) return;
 
         // Interact döngü dışında çağrılıyor: kapı kendini kapatınca listeden eleman silinebilir.
@@ -39,13 +55,42 @@ public class PlayerInteraction : MonoBehaviour
         foreach (Collider2D candidate in nearby)
         {
             float distance = Vector2.Distance(transform.position, candidate.transform.position);
-            if (distance < closestDistance)
+            if (distance < closestDistance && CanReach(candidate))
             {
                 closest = candidate;
                 closestDistance = distance;
             }
         }
         return closest;
+    }
+
+    private readonly RaycastHit2D[] reachHits = new RaycastHit2D[8];
+    private ContactFilter2D solidFilter = new ContactFilter2D { useTriggers = false };
+
+    /// <summary>
+    /// Oyuncu ile obje arasında duvar var mı? Trigger alanı duvarın öbür tarafına taşsa bile
+    /// duvar arkasındaki dolap, anahtar ya da kapı seçilmesin.
+    /// </summary>
+    private bool CanReach(Collider2D target)
+    {
+        Vector2 from = transform.position;
+        Vector2 to = target.transform.position;
+        Vector2 delta = to - from;
+        float distance = delta.magnitude;
+        if (distance < 0.01f) return true;
+
+        int count = Physics2D.Raycast(from, delta, solidFilter, reachHits, distance);
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D hit = reachHits[i].collider;
+            if (hit.transform == target.transform || hit.transform.IsChildOf(target.transform)) return true;
+
+            Rigidbody2D hitBody = hit.attachedRigidbody;
+            if (hitBody != null && hitBody.bodyType == RigidbodyType2D.Dynamic) continue; // oyuncu, muhafız
+
+            return false; // duvar ya da başka bir kapı araya giriyor
+        }
+        return true;
     }
 
     private void SetFocus(Collider2D target)

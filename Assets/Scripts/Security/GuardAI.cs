@@ -4,12 +4,13 @@ using UnityEngine;
 
 /// <summary>
 /// Muhafız: devriye → şüphelenme → kovalama → arama → devriyeye dönüş.
+/// Ses duyunca ya da kamera alarmında o noktaya gidip bakar (Investigate).
 /// Görmek için VisionSensor, yürümek için GridPathfinder kullanır.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D), typeof(VisionSensor))]
 public class GuardAI : MonoBehaviour, IDetector
 {
-    public enum State { Patrol, Suspicious, Chase, Search, Return }
+    public enum State { Patrol, Suspicious, Chase, Search, Return, Investigate }
 
     private const float ArriveDistance = 0.15f;
     private const float RepathInterval = 0.4f;
@@ -33,7 +34,22 @@ public class GuardAI : MonoBehaviour, IDetector
     [SerializeField, Min(0f)] private float catchDistance = 0.9f;
     [SerializeField, Min(0f)] private float searchDuration = 3f;
 
+    [Header("Duyma ve alarm")]
+    [Tooltip("Ses yarıçapı bu oranla çarpılır. 0 = sağır.")]
+    [SerializeField, Min(0f)] private float hearingMultiplier = 1f;
+    [Tooltip("Ses ile muhafız arasında duvar varsa duyma mesafesi bu oranla çarpılır.")]
+    [SerializeField, Range(0f, 1f)] private float wallMuffle = 0.5f;
+    [SerializeField, Min(0f)] private float investigateSpeed = 2.6f;
+    [Tooltip("Kamera alarmına bu mesafedeki muhafızlar koşar.")]
+    [SerializeField, Min(0f)] private float alarmResponseRadius = 14f;
+
     private readonly List<Vector2> path = new List<Vector2>();
+    private PlayerHiding playerHiding;
+    private Vector2 investigatePosition;
+    private float currentInvestigateSpeed;
+    private bool seenLastFrame;
+    private bool wasHidden;
+    private bool knowsHidingSpot;
 
     private Rigidbody2D body;
     private VisionSensor sensor;
@@ -54,7 +70,7 @@ public class GuardAI : MonoBehaviour, IDetector
     public State CurrentState { get; private set; } = State.Patrol;
     public float Detection { get; private set; }
     public bool IsAlerted => CurrentState == State.Chase;
-    public bool IsSearching => CurrentState == State.Search;
+    public bool IsSearching => CurrentState == State.Search || CurrentState == State.Investigate;
 
     /// <summary>Durum değişince tetiklenir (ileride müzik ve HUD dinleyecek).</summary>
     public event Action<State> StateChanged;
@@ -86,16 +102,28 @@ public class GuardAI : MonoBehaviour, IDetector
         {
             Debug.LogError("GuardAI: 'Player' etiketli Rigidbody2D bulunamadı.", this);
             enabled = false;
+            return;
         }
+        playerHiding = player.GetComponent<PlayerHiding>();
     }
 
-    private void OnEnable() => SecurityEvents.PlayerCaught += ResetToStart;
+    private void OnEnable()
+    {
+        SecurityEvents.PlayerCaught += ResetToStart;
+        SecurityEvents.AlarmRaised += OnAlarm;
+        NoiseSystem.NoiseMade += OnNoise;
+    }
 
-    private void OnDisable() => SecurityEvents.PlayerCaught -= ResetToStart;
+    private void OnDisable()
+    {
+        SecurityEvents.PlayerCaught -= ResetToStart;
+        SecurityEvents.AlarmRaised -= OnAlarm;
+        NoiseSystem.NoiseMade -= OnNoise;
+    }
 
     private void FixedUpdate()
     {
-        bool seesPlayer = sensor.CanSee(playerBody);
+        bool seesPlayer = UpdateSight();
         if (seesPlayer) lastKnownPlayerPosition = playerBody.position;
 
         repathTimer -= Time.fixedDeltaTime;
@@ -107,6 +135,74 @@ public class GuardAI : MonoBehaviour, IDetector
             case State.Chase: UpdateChase(seesPlayer); break;
             case State.Search: UpdateSearch(seesPlayer); break;
             case State.Return: UpdateReturn(seesPlayer); break;
+            case State.Investigate: UpdateInvestigate(seesPlayer); break;
+        }
+    }
+
+    /// <summary>
+    /// Oyuncuyu görüyor mu? Dolaptaki oyuncu görünmez; ama muhafız onu dolaba girerken
+    /// görüyorduysa nerede olduğunu bilir ve takibi bırakmaz.
+    /// </summary>
+    private bool UpdateSight()
+    {
+        bool hidden = playerHiding != null && playerHiding.IsHidden;
+
+        if (hidden && !wasHidden)
+        {
+            bool tracking = CurrentState == State.Chase || CurrentState == State.Suspicious;
+            knowsHidingSpot = seenLastFrame && tracking;
+            if (knowsHidingSpot) Detection = 1f;
+        }
+        if (!hidden) knowsHidingSpot = false;
+        wasHidden = hidden;
+
+        bool sees = hidden ? knowsHidingSpot : sensor.CanSee(playerBody);
+        seenLastFrame = sees;
+        return sees;
+    }
+
+    // ---------- Ses ve alarm ----------
+
+    private void OnNoise(Vector2 position, float radius)
+    {
+        if (CurrentState == State.Chase || CurrentState == State.Suspicious) return;
+
+        float hearing = radius * hearingMultiplier;
+        if (!GridPathfinder.HasClearPath(body.position, position, 0.05f)) hearing *= wallMuffle;
+        if (Vector2.Distance(body.position, position) > hearing) return;
+
+        StartInvestigate(position, investigateSpeed);
+    }
+
+    private void OnAlarm(Vector2 position)
+    {
+        if (CurrentState == State.Chase) return;
+        if (Vector2.Distance(body.position, position) > alarmResponseRadius) return;
+
+        StartInvestigate(position, chaseSpeed);
+    }
+
+    private void StartInvestigate(Vector2 position, float speed)
+    {
+        investigatePosition = position;
+        currentInvestigateSpeed = speed;
+        path.Clear();
+        ChangeState(State.Investigate);
+    }
+
+    private void UpdateInvestigate(bool seesPlayer)
+    {
+        if (seesPlayer)
+        {
+            ChangeState(State.Suspicious);
+            return;
+        }
+
+        if (MoveTo(investigatePosition, currentInvestigateSpeed))
+        {
+            stateTimer = searchDuration;
+            startFacingForSearch = sensor.FacingAngle;
+            ChangeState(State.Search, keepTimer: true);
         }
     }
 
@@ -305,6 +401,8 @@ public class GuardAI : MonoBehaviour, IDetector
         sensor.FacingAngle = startFacing;
         patrolIndex = 0;
         Detection = 0f;
+        knowsHidingSpot = false;
+        seenLastFrame = false;
         path.Clear();
         stateTimer = 0f;
         ChangeState(State.Patrol);
