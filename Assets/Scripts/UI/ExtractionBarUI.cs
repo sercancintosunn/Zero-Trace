@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,7 +7,7 @@ public class ExtractionBarUI : MonoBehaviour
 {
     [SerializeField] private GameObject root;
     [SerializeField] private Image fill;
-    [SerializeField] private Text label;
+    [SerializeField] private TMP_Text label;
 
     private void Update()
     {

@@ -25,6 +25,19 @@ public class Terminal : MonoBehaviour, IInteractable
     public bool PlayerInRange { get; private set; }
     public float ExtractionRadius => extractionRadius;
 
+    public string Prompt
+    {
+        get
+        {
+            switch (CurrentPhase)
+            {
+                case Phase.Locked: return "Terminali hackle";
+                case Phase.Extracting: return "Veri kopyalanıyor...";
+                default: return "Veri kopyalandı";
+            }
+        }
+    }
+
     private void Awake()
     {
         GameObject playerObject = GameObject.FindWithTag("Player");

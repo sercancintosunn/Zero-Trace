@@ -111,8 +111,12 @@ public class GuardAI : MonoBehaviour, IDetector
         playerHiding = player.GetComponent<PlayerHiding>();
     }
 
+    /// <summary>Sahnedeki etkin muhafızlar (ekran uyarısı gibi genel sistemler için).</summary>
+    public static readonly List<GuardAI> Active = new List<GuardAI>();
+
     private void OnEnable()
     {
+        if (!Active.Contains(this)) Active.Add(this);
         SecurityEvents.PlayerCaught += ResetToStart;
         SecurityEvents.AlarmRaised += OnAlarm;
         NoiseSystem.NoiseMade += OnNoise;
@@ -120,6 +124,7 @@ public class GuardAI : MonoBehaviour, IDetector
 
     private void OnDisable()
     {
+        Active.Remove(this);
         SecurityEvents.PlayerCaught -= ResetToStart;
         SecurityEvents.AlarmRaised -= OnAlarm;
         NoiseSystem.NoiseMade -= OnNoise;

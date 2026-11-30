@@ -1,12 +1,12 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 /// <summary>Ekranın altında kısa süreli mesaj gösterir ("Kapı kilitli", "DATA COPIED SUCCESSFULLY" gibi).</summary>
 public class ScreenMessage : MonoBehaviour
 {
     private static ScreenMessage instance;
 
-    [SerializeField] private Text label;
+    [SerializeField] private TMP_Text label;
     [SerializeField, Min(0.1f)] private float fadeDuration = 0.4f;
 
     private float hideAt;
