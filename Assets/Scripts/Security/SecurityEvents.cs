@@ -7,7 +7,16 @@ public static class SecurityEvents
     /// <summary>Oyuncu yakalandı. Kontrol noktası, muhafızlar ve ileride HUD/müzik bunu dinler.</summary>
     public static event Action PlayerCaught;
 
+    /// <summary>Bir kamera alarm verdi; konum oyuncunun görüldüğü yer. Yakındaki muhafızlar oraya koşar.</summary>
+    public static event Action<Vector2> AlarmRaised;
+
     private static int lastCaughtFrame = -1;
+
+    public static void RaiseAlarm(Vector2 position)
+    {
+        Debug.Log("ALARM! Oyuncu görüldü: " + position);
+        AlarmRaised?.Invoke(position);
+    }
 
     public static void RaisePlayerCaught()
     {
@@ -22,6 +31,7 @@ public static class SecurityEvents
     private static void ResetStatics()
     {
         PlayerCaught = null;
+        AlarmRaised = null;
         lastCaughtFrame = -1;
     }
 }

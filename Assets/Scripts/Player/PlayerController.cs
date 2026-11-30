@@ -6,6 +6,17 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveDirection;
     [SerializeField] private float moveSpeed = 5;
+    [Tooltip("Shift basılıyken hız bu oranla çarpılır (sessiz yürüme).")]
+    [SerializeField, Range(0.1f, 1f)] private float sneakSpeedMultiplier = 0.5f;
+
+    /// <summary>Shift basılı mı (sessiz yürüme).</summary>
+    public bool IsSneaking { get; private set; }
+
+    /// <summary>Oyuncu yürümeye çalışıyor mu.</summary>
+    public bool IsMoving => moveDirection.sqrMagnitude > 0.01f;
+
+    /// <summary>Saklanırken ya da hack ekranındayken false yapılır.</summary>
+    public bool CanMove { get; set; } = true;
 
     private void Awake()
     {
@@ -14,12 +25,17 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        moveDirection = ReadMoveDirection();
+        Keyboard keyboard = Keyboard.current;
+        IsSneaking = keyboard != null && (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed);
+        moveDirection = CanMove ? ReadMoveDirection() : Vector2.zero;
     }
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = moveSpeed * moveDirection;
+        if (!rb.simulated) return;
+
+        float speed = IsSneaking ? moveSpeed * sneakSpeedMultiplier : moveSpeed;
+        rb.linearVelocity = speed * moveDirection;
     }
 
     private Vector2 ReadMoveDirection()
@@ -36,10 +52,5 @@ public class PlayerController : MonoBehaviour
         if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) direction.y -= 1f;
 
         return direction.normalized;
-        
-      
-
     }
-
-
 }
