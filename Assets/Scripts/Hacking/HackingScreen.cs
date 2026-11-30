@@ -1,21 +1,20 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 /// <summary>
 /// Hack ekranı: terminal açınca bulmacayı gösterir ve oyunu durdurur.
-/// ESC ile çözmeden çıkılabilir; çözülünce kısa bir "ERİŞİM SAĞLANDI" mesajından sonra kapanır.
+/// ESC ile çözmeden çıkılabilir (ESC'yi PauseMenu yönetir); çözülünce kısa bir "ERİŞİM SAĞLANDI" mesajından sonra kapanır.
 /// </summary>
 public class HackingScreen : MonoBehaviour
 {
     public static HackingScreen Instance { get; private set; }
 
     [SerializeField] private GameObject panel;
-    [SerializeField] private Text titleText;
-    [SerializeField] private Text instructionsText;
-    [SerializeField] private Text statusText;
+    [SerializeField] private TMP_Text titleText;
+    [SerializeField] private TMP_Text instructionsText;
+    [SerializeField] private TMP_Text statusText;
     [SerializeField] private NodeLinkPuzzle nodeLinkPuzzle;
     [SerializeField, Min(0f)] private float closeDelay = 0.8f;
 
@@ -24,6 +23,9 @@ public class HackingScreen : MonoBehaviour
 
     public bool IsOpen => panel != null && panel.activeSelf;
     public HackingPuzzle ActivePuzzle => activePuzzle;
+
+    /// <summary>Bulmaca açık ve henüz çözülmediyse ESC ile kapatılabilir.</summary>
+    public bool CanCancel => IsOpen && activePuzzle != null && !activePuzzle.IsSolved;
 
     private void OnEnable() => Instance = this;
 
@@ -71,14 +73,6 @@ public class HackingScreen : MonoBehaviour
         {
             GameManager.Instance.SetState(GameManager.GameState.Playing);
         }
-    }
-
-    private void Update()
-    {
-        if (!IsOpen || activePuzzle == null || activePuzzle.IsSolved) return;
-
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) Close();
     }
 
     private void HandleSolved()

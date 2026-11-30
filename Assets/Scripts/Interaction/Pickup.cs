@@ -7,6 +7,7 @@ public class Pickup : MonoBehaviour, IInteractable
     [SerializeField, Min(1)] private int amount = 1;
 
     public ItemType ItemType => itemType;
+    public string Prompt => $"Al: {itemType.DisplayName()}";
 
     public void Interact(GameObject player)
     {

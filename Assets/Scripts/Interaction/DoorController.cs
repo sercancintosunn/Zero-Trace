@@ -9,6 +9,7 @@ public class DoorController : MonoBehaviour, IInteractable
 
     public ItemType RequiredItem => requiredItem;
     public bool IsOpen { get; private set; }
+    public string Prompt => $"Kapıyı aç ({requiredItem.DisplayName()} gerekli)";
 
     public void Interact(GameObject player)
     {

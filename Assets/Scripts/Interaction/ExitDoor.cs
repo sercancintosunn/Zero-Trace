@@ -5,6 +5,8 @@ public class ExitDoor : MonoBehaviour, IInteractable
 {
     [SerializeField] private bool requireExitKey = true;
 
+    public string Prompt => "Tesisten kaç";
+
     public void Interact(GameObject player)
     {
         GameManager game = GameManager.Instance;
