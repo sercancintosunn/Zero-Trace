@@ -7,6 +7,7 @@ public class LevelCompleteUI : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text timeText;
+    [SerializeField] private TMP_Text personalLogText;
     [SerializeField] private Button nextButton;
     [SerializeField] private Button restartButton;
     [SerializeField] private Button menuButton;
@@ -32,6 +33,12 @@ public class LevelCompleteUI : MonoBehaviour
         timeText.text = $"Süre: {SaveData.FormatTime(game.LevelTime)}" +
                         (best.HasValue ? $"\nEn iyi: {SaveData.FormatTime(best.Value)}" : "");
         nextButton.gameObject.SetActive(game.HasNextLevel);
+
+        if (personalLogText != null)
+        {
+            string log = game.LevelData != null ? game.LevelData.personalLog : "";
+            personalLogText.text = string.IsNullOrEmpty(log) ? "" : $"<color=#8899AA>KİŞİSEL KAYIT //</color> <i>{log}</i>";
+        }
     }
 
     public void Restart()

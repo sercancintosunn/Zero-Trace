@@ -111,6 +111,8 @@ MonoBehaviour:
   viewDistance: 7
   viewAngle: 50
   facingAngle: -90
+  peripheralDistance: 0
+  peripheralAngle: 200
 --- !u!114 &6710127422472384133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -194,7 +196,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -241,7 +243,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 0}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -433,7 +435,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VisionConeRenderer
   sensor: {fileID: 1190087991223748322}
+  peripheral: 0
   segments: 40
   calmColor: {r: 0, g: 0.9, b: 1, a: 0.22}
   alertColor: {r: 1, g: 0.8, b: 0, a: 0.35}
   chaseColor: {r: 1, g: 0.1, b: 0.15, a: 0.4}
+  peripheralAlpha: 0.45

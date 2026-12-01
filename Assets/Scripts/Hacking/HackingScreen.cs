@@ -16,6 +16,7 @@ public class HackingScreen : MonoBehaviour
     [SerializeField] private TMP_Text instructionsText;
     [SerializeField] private TMP_Text statusText;
     [SerializeField] private NodeLinkPuzzle nodeLinkPuzzle;
+    [SerializeField] private PasswordPuzzle passwordPuzzle;
     [SerializeField, Min(0f)] private float closeDelay = 0.8f;
 
     private HackingPuzzle activePuzzle;
@@ -54,6 +55,8 @@ public class HackingScreen : MonoBehaviour
         statusText.text = "BAĞLANTI BEKLENİYOR...";
         statusText.color = new Color(0.6f, 1f, 0.7f);
 
+        SetPuzzleVisible(nodeLinkPuzzle, activePuzzle == nodeLinkPuzzle);
+        SetPuzzleVisible(passwordPuzzle, activePuzzle == passwordPuzzle);
         activePuzzle.Solved += HandleSolved;
         activePuzzle.Begin(config);
 
@@ -90,11 +93,17 @@ public class HackingScreen : MonoBehaviour
         callback?.Invoke();
     }
 
+    private static void SetPuzzleVisible(HackingPuzzle puzzle, bool visible)
+    {
+        if (puzzle != null) puzzle.gameObject.SetActive(visible);
+    }
+
     private HackingPuzzle GetPuzzle(PuzzleType type)
     {
         switch (type)
         {
             case PuzzleType.NodeLink: return nodeLinkPuzzle;
+            case PuzzleType.Password: return passwordPuzzle;
             default: return null;
         }
     }
@@ -106,6 +115,10 @@ public class HackingScreen : MonoBehaviour
             case PuzzleType.NodeLink:
                 titleText.text = "TERMİNAL // DÜĞÜM BAĞLAMA";
                 instructionsText.text = "Aynı renkteki düğümleri fareyle sürükleyerek bağla. Hatlar kesişemez.\nESC: çık";
+                break;
+            case PuzzleType.Password:
+                titleText.text = "TERMİNAL // ŞİFRE GİRİŞİ";
+                instructionsText.text = "Haritadaki bilgisayarlardan topladığın şifre parçalarını sırayla gir.\nKlavyeden 0-9 / A-F yazabilirsin. Enter: gir, ESC: çık";
                 break;
         }
     }

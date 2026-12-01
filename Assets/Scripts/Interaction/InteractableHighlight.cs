@@ -18,9 +18,19 @@ public class InteractableHighlight : MonoBehaviour
     // Kapı açılıp kapatılırsa vurgulu renkte kalmasın.
     private void OnDisable() => SetHighlighted(false);
 
+    private bool isHighlighted;
+
     public void SetHighlighted(bool highlighted)
     {
         if (spriteRenderer == null) return;
+        isHighlighted = highlighted;
         spriteRenderer.color = highlighted ? highlightColor : originalColor;
+    }
+
+    /// <summary>Objenin normal rengini değiştirir (ör. okunmuş bilgisayar). Vurgu kalkınca bu renge döner.</summary>
+    public void SetBaseColor(Color color)
+    {
+        originalColor = color;
+        if (!isHighlighted && spriteRenderer != null) spriteRenderer.color = color;
     }
 }

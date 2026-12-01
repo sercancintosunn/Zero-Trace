@@ -68,6 +68,14 @@ public class HUD : MonoBehaviour
         AppendItem(ItemType.AccessCard, alwaysShow: false);
         AppendItem(ItemType.DataFragment, alwaysShow: false);
         if (inventory.Has(ItemType.ExitKey)) builder.Append("ÇIKIŞ ANAHTARI: VAR");
+
+        if (terminal != null && terminal.UsesFragments && terminal.CurrentPhase == Terminal.Phase.Locked)
+        {
+            builder.Append("\nŞİFRE: ");
+            string[] fragments = terminal.Fragments;
+            for (int i = 0; i < fragments.Length; i++)
+                builder.Append(terminal.IsFragmentRevealed(i) ? $"<color=#66E6FF>[{fragments[i]}]</color> " : "[??] ");
+        }
         inventoryText.text = builder.ToString();
     }
 
@@ -85,6 +93,12 @@ public class HUD : MonoBehaviour
         {
             if (terminal != null && terminal.CurrentPhase == Terminal.Phase.Extracting)
                 return "Veri kopyalanıyor — terminalin yakınında kal";
+            if (terminal != null && terminal.UsesFragments)
+            {
+                int found = 0, total = terminal.Fragments.Length;
+                for (int i = 0; i < total; i++) if (terminal.IsFragmentRevealed(i)) found++;
+                if (found < total) return $"Şifre parçalarını bul ({found}/{total}), sonra terminali hackle";
+            }
             return "Ana terminale ulaş ve hackle";
         }
         if (inventory != null && !inventory.Has(ItemType.ExitKey)) return "Çıkış anahtarını bul";

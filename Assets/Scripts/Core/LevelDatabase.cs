@@ -16,6 +16,10 @@ public class LevelDatabase : ScriptableObject
         public string displayName;
         [Tooltip("Bölümün renk teması (HUD vurgusu).")]
         public Color accentColor = new Color(0.3f, 1f, 0.5f);
+        [Tooltip("Bölüm başında ZERO'nun brifingi. Boşsa brifing gösterilmez.")]
+        [TextArea(3, 8)] public string briefing;
+        [Tooltip("Bölüm sonunda gösterilen hacker'ın kişisel kaydı.")]
+        [TextArea(2, 5)] public string personalLog;
     }
 
     public Level[] levels = Array.Empty<Level>();

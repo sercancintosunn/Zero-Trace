@@ -4,7 +4,8 @@ using UnityEngine;
 /// <summary>Hack bulmaca türleri. Her bölümün kendi türü olacak.</summary>
 public enum PuzzleType
 {
-    NodeLink
+    NodeLink,
+    Password
 }
 
 /// <summary>

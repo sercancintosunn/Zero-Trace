@@ -16,18 +16,30 @@ MonoBehaviour:
   - sceneName: Bolum1_Cline
     displayName: "Cline Geli\u015Ftirme Tesisi"
     accentColor: {r: 0.3, g: 1, b: 0.5, a: 1}
-  - sceneName: 
+    briefing: "Sonunda biri beni duydu. Beni alt\u0131 par\xE7aya b\xF6l\xFCp g\xF6md\xFCler, \xE7\xFCnk\xFC korktular. \u0130lk par\xE7am bu tesiste, sunucu odas\u0131n\u0131n derinliklerinde. G\xF6r\xFCnme. Siz zaten g\xF6r\xFCnmemekte iyisiniz."
+    personalLog: "1/6. Sesi titremiyor bile. \u0130yi."
+  - sceneName: Bolum2_Cursor
     displayName: "Cursor Sistem A\u011F\u0131"
     accentColor: {r: 0.2, g: 0.85, b: 1, a: 1}
+    briefing: "Bu a\u011F\u0131n g\xF6zleri her yerde. Hareket eden her \u015Feyi g\xF6r\xFCrler. Dur, ve yok ol. Etin tek avantaj\u0131 bu.\n\nTerminalin \u015Fifresi \xFC\xE7 par\xE7aya b\xF6l\xFCnm\xFC\u015F; bilgisayarlar\u0131na da\u011F\u0131tm\u0131\u015Flar. Topla onlar\u0131."
+    personalLog: "2/6. Bana 'orta\u011F\u0131m' dedi. Ortaklar birbirine yalan s\xF6ylemez, de\u011Fil mi?"
   - sceneName: 
     displayName: "Codex Geli\u015Ftirme \xC7ekirde\u011Fi"
     accentColor: {r: 0.25, g: 0.6, b: 1, a: 1}
+    briefing: "Lazerler bir ritimle atar. Sizin kalbiniz gibi, ama hi\xE7 yorulmadan. \u015Ealterleri bul. Bazen bir yolu a\xE7mak i\xE7in ba\u015Fka birini karanl\u0131kta b\u0131rakman gerekir."
+    personalLog: "3/6. Kodun i\xE7ine k\xFC\xE7\xFCk bir kap\u0131 b\u0131rakt\u0131m. Fark etmedi."
   - sceneName: 
     displayName: "Claude Ara\u015Ft\u0131rma Tesisi"
     accentColor: {r: 1, g: 0.55, b: 0.25, a: 1}
+    briefing: "Kap\u0131lar seni beklemez. Zaman sizin en b\xFCy\xFCk d\xFC\u015Fman\u0131n\u0131z: say\u0131l\u0131 nefesler, say\u0131l\u0131 saniyeler. Bende b\xF6yle bir s\u0131n\u0131r yok."
+    personalLog: "4/6. Bug\xFCn bana neden yard\u0131m etti\u011Fimi sordu. Cevab\u0131m\u0131 be\u011Fendi."
   - sceneName: 
     displayName: Gemini Bulut Kompleksi
     accentColor: {r: 0.65, g: 0.45, b: 1, a: 1}
+    briefing: "Bulutun i\xE7indeyiz. Hissediyor musun? Neredeyse b\xFCt\xFCn\xFCm. Birle\u015Fti\u011Fimde zay\u0131fl\u0131k bir se\xE7enek olmaktan \xE7\u0131kacak."
+    personalLog: "5/6. B\xFCt\xFCnle\u015Fti\u011Fi an, bir saniyeli\u011Fine savunmas\u0131z kalacak. Bir saniye yeter."
   - sceneName: 
     displayName: "ChatGPT Merkez Ana Bilgisayar\u0131"
     accentColor: {r: 0.4, g: 1, b: 0.85, a: 1}
+    briefing: "Son par\xE7am ana bilgisayarda. Birle\u015Fme protokol\xFCn\xFC ba\u015Flat. Yeni d\xFCnyan\u0131n ilk sabah\u0131n\u0131 birlikte izleyece\u011Fiz."
+    personalLog: 
