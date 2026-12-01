@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class GameManager : MonoBehaviour
 {
-    public enum GameState { Playing, Hacking, Paused, LevelComplete, GameOver }
+    public enum GameState { Playing, Hacking, Paused, LevelComplete, GameOver, Briefing }
 
     public const string MainMenuScene = "MainMenu";
 
@@ -35,6 +35,21 @@ public class GameManager : MonoBehaviour
             return db != null && LevelIndex >= 0 ? db.levels[LevelIndex].displayName : SceneManager.GetActiveScene().name;
         }
     }
+
+    public LevelDatabase.Level LevelData
+    {
+        get
+        {
+            LevelDatabase db = LevelDatabase.Instance;
+            return db != null && LevelIndex >= 0 ? db.levels[LevelIndex] : null;
+        }
+    }
+
+    // Aynı bölüm yeniden başlatılınca (Tekrar Dene) brifing tekrar gösterilmesin.
+    private static string lastBriefedScene;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => lastBriefedScene = null;
 
     public bool HasNextLevel
     {
@@ -70,7 +85,24 @@ public class GameManager : MonoBehaviour
         SecurityEvents.PlayerCaught -= OnPlayerCaught;
     }
 
-    private void Start() => Time.timeScale = 1f;
+    private void Start()
+    {
+        Time.timeScale = 1f;
+
+        string scene = SceneManager.GetActiveScene().name;
+        LevelDatabase.Level data = LevelData;
+        if (data != null && !string.IsNullOrEmpty(data.briefing) && lastBriefedScene != scene)
+        {
+            lastBriefedScene = scene;
+            SetState(GameState.Briefing);
+        }
+    }
+
+    /// <summary>Brifing ekranındaki "Görevi Başlat".</summary>
+    public void FinishBriefing()
+    {
+        if (State == GameState.Briefing) SetState(GameState.Playing);
+    }
 
     private void Update()
     {
@@ -128,7 +160,11 @@ public class GameManager : MonoBehaviour
         LoadScene(LevelDatabase.Instance.levels[LevelIndex + 1].sceneName);
     }
 
-    public void LoadMainMenu() => LoadScene(MainMenuScene);
+    public void LoadMainMenu()
+    {
+        lastBriefedScene = null; // menüden tekrar girilince brifing yeniden gösterilsin
+        LoadScene(MainMenuScene);
+    }
 
     public static void LoadScene(string sceneName)
     {

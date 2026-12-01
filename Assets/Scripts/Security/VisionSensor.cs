@@ -11,11 +11,18 @@ public class VisionSensor : MonoBehaviour
     [Tooltip("Başlangıçta baktığı yön (derece). 0 = sağ, 90 = yukarı, -90 = aşağı.")]
     [SerializeField] private float facingAngle = -90f;
 
+    [Header("Yan görüş")]
+    [Tooltip("Kısa menzilli geniş görüş: yanından geçeni de fark eder, arkası kör kalır. 0 = yan görüş yok (kameralar).")]
+    [SerializeField, Min(0f)] private float peripheralDistance = 2.5f;
+    [SerializeField, Range(0f, 360f)] private float peripheralAngle = 200f;
+
     private readonly RaycastHit2D[] hits = new RaycastHit2D[16];
     private ContactFilter2D solidFilter;
 
     public float ViewDistance => viewDistance;
     public float ViewAngle => viewAngle;
+    public float PeripheralDistance => peripheralDistance;
+    public float PeripheralAngle => peripheralAngle;
     public Vector2 Origin => transform.position;
 
     public float FacingAngle
@@ -35,11 +42,11 @@ public class VisionSensor : MonoBehaviour
 
         Vector2 toTarget = target.position - Origin;
         float distance = toTarget.magnitude;
-        if (distance > viewDistance) return false;
-        if (distance > 0.01f && Mathf.Abs(Mathf.DeltaAngle(facingAngle, Angle(toTarget))) > viewAngle * 0.5f)
-        {
-            return false;
-        }
+        float offAngle = distance > 0.01f ? Mathf.Abs(Mathf.DeltaAngle(facingAngle, Angle(toTarget))) : 0f;
+
+        bool inMainCone = distance <= viewDistance && offAngle <= viewAngle * 0.5f;
+        bool inPeripheral = distance <= peripheralDistance && offAngle <= peripheralAngle * 0.5f;
+        if (!inMainCone && !inPeripheral) return false;
 
         int count = Physics2D.Raycast(Origin, toTarget, solidFilter, hits, distance);
         for (int i = 0; i < count; i++)

@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Bolum1_Cline.unity
     guid: ef0ae6a6dbb572542ab258859b5afdaa
   - enabled: 1
+    path: Assets/Scenes/Bolum2_Cursor.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
     path: Assets/Scenes/PrototipBolum.unity
     guid: 501625da582576341b0c4cbfe7ae6cfd
   m_configObjects:
