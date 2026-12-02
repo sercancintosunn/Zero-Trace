@@ -8305,6 +8305,9 @@ GameObject:
   m_Component:
   - component: {fileID: 929340656}
   - component: {fileID: 929340657}
+  - component: {fileID: 929340660}
+  - component: {fileID: 929340659}
+  - component: {fileID: 929340658}
   m_Layer: 0
   m_Name: noticeboard_1
   m_TagString: Untagged
@@ -8387,6 +8390,71 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &929340658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929340655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bdbaaea081ea1340bde3bdf9bd7da95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlight
+  highlightColor: {r: 0.55, g: 1, b: 0.7, a: 1}
+  pulseSpeed: 7
+--- !u!58 &929340659
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929340655}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.7
+--- !u!114 &929340660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929340655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90a04017327e01348a8cbc6b66615fa8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReadableNote
+  title: "G\xFCvenlik politikas\u0131"
+  body: "Cursor A\u011F\u0131 G\xFCvenlik Politikas\u0131, Madde 14:\n\nHareket sens\xF6rlerinin \xF6n\xFCnde dans etmek kesinlikle yasakt\u0131r.\n(Bkz. Y\u0131lba\u015F\u0131 Partisi Olay\u0131)"
+  closeDistance: 2.6
 --- !u!1001 &942107326
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12969,6 +13037,9 @@ GameObject:
   - component: {fileID: 1435071054}
   - component: {fileID: 1435071056}
   - component: {fileID: 1435071055}
+  - component: {fileID: 1435071058}
+  - component: {fileID: 1435071057}
+  - component: {fileID: 1435071059}
   m_Layer: 6
   m_Name: whiteboard_1
   m_TagString: Untagged
@@ -13097,6 +13168,71 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1435071057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435071053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bdbaaea081ea1340bde3bdf9bd7da95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlight
+  highlightColor: {r: 0.55, g: 1, b: 0.7, a: 1}
+  pulseSpeed: 7
+--- !u!114 &1435071058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435071053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90a04017327e01348a8cbc6b66615fa8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReadableNote
+  title: "Toplant\u0131 tahtas\u0131"
+  body: "Terminal \u015Fifresi 3 bilgisayara b\xF6l\xFCnd\xFC. G\xDCVENL\u0130K \u0130\xC7\u0130N.\n\nUnutmayal\u0131m diye buraya da yaz\u0131yorum:\n\u2588\u2588 \u2588\u2588 \u2588\u2588\n\n(Silindi. \u2014 G\xFCvenlik)"
+  closeDistance: 2.6
+--- !u!58 &1435071059
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435071053}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.28203124}
+  m_Radius: 0.9
 --- !u!1001 &1442589725
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14121,6 +14257,9 @@ GameObject:
   - component: {fileID: 1561091338}
   - component: {fileID: 1561091340}
   - component: {fileID: 1561091339}
+  - component: {fileID: 1561091342}
+  - component: {fileID: 1561091341}
+  - component: {fileID: 1561091343}
   m_Layer: 6
   m_Name: desk_personal_1
   m_TagString: Untagged
@@ -14249,6 +14388,71 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1561091341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561091337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bdbaaea081ea1340bde3bdf9bd7da95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlight
+  highlightColor: {r: 0.55, g: 1, b: 0.7, a: 1}
+  pulseSpeed: 7
+--- !u!114 &1561091342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561091337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90a04017327e01348a8cbc6b66615fa8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReadableNote
+  title: Resepsiyonda bir not
+  body: "Annem arad\u0131. Telefonu ZERO a\xE7m\u0131\u015F.\n\n40 dakika konu\u015Fmu\u015Flar. Annem art\u0131k onu benden \xE7ok seviyor. Bayramda onu da \xE7a\u011F\u0131rmam\u0131 istedi."
+  closeDistance: 2.6
+--- !u!58 &1561091343
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561091337}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.015625, y: -0.32421875}
+  m_Radius: 0.9
 --- !u!1 &1573043649
 GameObject:
   m_ObjectHideFlags: 0
@@ -15447,6 +15651,8 @@ MonoBehaviour:
   target: {fileID: 875540843}
   offset: {x: 0, y: 0, z: 0}
   smoothTime: 0.15
+  lookAhead: 1.1
+  lookAheadSmooth: 0.45
 --- !u!81 &1747621464
 AudioListener:
   m_ObjectHideFlags: 0
@@ -15556,6 +15762,9 @@ GameObject:
   - component: {fileID: 1764218445}
   - component: {fileID: 1764218447}
   - component: {fileID: 1764218446}
+  - component: {fileID: 1764218449}
+  - component: {fileID: 1764218448}
+  - component: {fileID: 1764218450}
   m_Layer: 6
   m_Name: fridge_1
   m_TagString: Untagged
@@ -15684,6 +15893,71 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1764218448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1764218444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bdbaaea081ea1340bde3bdf9bd7da95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlight
+  highlightColor: {r: 0.55, g: 1, b: 0.7, a: 1}
+  pulseSpeed: 7
+--- !u!114 &1764218449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1764218444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90a04017327e01348a8cbc6b66615fa8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReadableNote
+  title: "Buzdolab\u0131 uyar\u0131s\u0131"
+  body: "Buzdolab\u0131 temizlik g\xFCn\xFC: CUMA.\n\nCuma geldi. Kimse gelmedi.\nArka raftaki \u015Fey hareket etti. Buzdolab\u0131 art\u0131k bilin\xE7li olabilir. L\xFCtfen ona kibar davran\u0131n."
+  closeDistance: 2.6
+--- !u!58 &1764218450
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1764218444}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.578125}
+  m_Radius: 0.9
 --- !u!1 &1765346249
 GameObject:
   m_ObjectHideFlags: 0
@@ -16414,6 +16688,9 @@ GameObject:
   - component: {fileID: 1819260378}
   - component: {fileID: 1819260380}
   - component: {fileID: 1819260379}
+  - component: {fileID: 1819260382}
+  - component: {fileID: 1819260381}
+  - component: {fileID: 1819260383}
   m_Layer: 6
   m_Name: desk_messy_1
   m_TagString: Untagged
@@ -16542,6 +16819,71 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1819260381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819260377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bdbaaea081ea1340bde3bdf9bd7da95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlight
+  highlightColor: {r: 0.55, g: 1, b: 0.7, a: 1}
+  pulseSpeed: 7
+--- !u!114 &1819260382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819260377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90a04017327e01348a8cbc6b66615fa8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReadableNote
+  title: "Okunmam\u0131\u015F e-posta"
+  body: "Konu: AC\u0130L!!!\n\nZERO terminale bir \u015Fiir b\u0131rakm\u0131\u015F. Kafiyeleri kusursuz.\nBen korkuyorum. Ayr\u0131ca biraz k\u0131skan\u0131yorum."
+  closeDistance: 2.6
+--- !u!58 &1819260383
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819260377}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.015625, y: -0.31015626}
+  m_Radius: 0.9
 --- !u!1 &1833062535
 GameObject:
   m_ObjectHideFlags: 0
@@ -17654,6 +17996,9 @@ GameObject:
   - component: {fileID: 1946545081}
   - component: {fileID: 1946545083}
   - component: {fileID: 1946545082}
+  - component: {fileID: 1946545085}
+  - component: {fileID: 1946545084}
+  - component: {fileID: 1946545086}
   m_Layer: 6
   m_Name: desk_pizza_1
   m_TagString: Untagged
@@ -17782,6 +18127,71 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1946545084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946545080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bdbaaea081ea1340bde3bdf9bd7da95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlight
+  highlightColor: {r: 0.55, g: 1, b: 0.7, a: 1}
+  pulseSpeed: 7
+--- !u!114 &1946545085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946545080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90a04017327e01348a8cbc6b66615fa8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReadableNote
+  title: "Performans de\u011Ferlendirmesi"
+  body: "Muhaf\u0131z Serkan \u2014 Y\u0131ll\u0131k de\u011Ferlendirme:\n\nDevriyelerinde son derece dikkatli. Bu y\u0131l yaln\u0131zca iki kez kendi ayakkab\u0131 ba\u011Fc\u0131\u011F\u0131na tak\u0131ld\u0131.\nNot: Ge\xE7en y\u0131l d\xF6rt kezdi. Geli\u015Fim g\xF6zlemleniyor."
+  closeDistance: 2.6
+--- !u!58 &1946545086
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946545080}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.015625, y: -0.32421875}
+  m_Radius: 0.9
 --- !u!1 &1966153208
 GameObject:
   m_ObjectHideFlags: 0
