@@ -47,6 +47,16 @@ public class GuardAI : MonoBehaviour, IDetector
     [Tooltip("Kamera alarmına bu mesafedeki muhafızlar koşar.")]
     [SerializeField, Min(0f)] private float alarmResponseRadius = 14f;
 
+    [Header("Akıllı devriye (varsayılan kapalı; zor bölümlerde açılır)")]
+    [Tooltip("Devriye noktasında beklerken başını iki yana çevirip etrafına bakar.")]
+    [SerializeField] private bool lookAround;
+    [SerializeField, Range(10f, 120f)] private float lookAroundAngle = 70f;
+    [Tooltip("Bir noktaya varınca bu olasılıkla geri dönüp az önce geçtiği yeri kontrol eder.")]
+    [SerializeField, Range(0f, 1f)] private float doubleBackChance;
+    [Tooltip("Seni kaybettiği yere, devriyeye döndükten sonra bir kez daha uğrar.")]
+    [SerializeField] private bool recheckLastSeen;
+    [SerializeField, Min(0f)] private float recheckLookTime = 3f;
+
     private readonly List<Vector2> path = new List<Vector2>();
     private PlayerHiding playerHiding;
     private Vector2 investigatePosition;
@@ -70,6 +80,10 @@ public class GuardAI : MonoBehaviour, IDetector
     private float stuckTimer;
     private float stateTimer;
     private int patrolIndex;
+    private float arrivalFacing;
+    private bool lastLegWasDoubleBack;
+    private Vector2 recheckPosition;
+    private bool hasRecheck, recheckArmed;
 
     public State CurrentState { get; private set; } = State.Patrol;
     public float Detection { get; private set; }
@@ -282,14 +296,33 @@ public class GuardAI : MonoBehaviour, IDetector
         {
             stateTimer -= Time.fixedDeltaTime;
             Stop();
-            TurnTowards(AngleTo(patrolPositions[patrolIndex]));
+            float elapsed = waitAtPoint - stateTimer;
+            float sweep = waitAtPoint * 0.75f;
+            if (lookAround && elapsed < sweep)
+                // Etrafına bak: geldiği yönden iki yana yumuşakça döner.
+                sensor.FacingAngle = arrivalFacing + Mathf.Sin(elapsed / sweep * Mathf.PI * 2f) * lookAroundAngle;
+            else
+                TurnTowards(AngleTo(patrolPositions[patrolIndex]));
             return;
         }
 
         if (MoveTo(patrolPositions[patrolIndex], patrolSpeed))
         {
-            patrolIndex = (patrolIndex + 1) % patrolPositions.Length;
+            arrivalFacing = sensor.FacingAngle;
             stateTimer = waitAtPoint;
+
+            // Seni kaybettiği yere bir kez daha uğra.
+            if (recheckLastSeen && hasRecheck && recheckArmed)
+            {
+                hasRecheck = recheckArmed = false;
+                StartInvestigate(recheckPosition, patrolSpeed, recheckLookTime);
+                return;
+            }
+
+            int n = patrolPositions.Length;
+            bool doubleBack = n > 1 && !lastLegWasDoubleBack && UnityEngine.Random.value < doubleBackChance;
+            lastLegWasDoubleBack = doubleBack;
+            patrolIndex = doubleBack ? (patrolIndex - 1 + n) % n : (patrolIndex + 1) % n;
         }
     }
 
@@ -324,6 +357,7 @@ public class GuardAI : MonoBehaviour, IDetector
         {
             currentSearchDuration = searchDuration;
             stateTimer = searchDuration;
+            if (recheckLastSeen) { recheckPosition = lastKnownPlayerPosition; hasRecheck = true; recheckArmed = false; }
             startFacingForSearch = sensor.FacingAngle;
             ChangeState(State.Search, keepTimer: true);
         }
@@ -365,6 +399,7 @@ public class GuardAI : MonoBehaviour, IDetector
         Vector2 target = patrolPositions.Length > 0 ? patrolPositions[patrolIndex] : startPosition;
         if (MoveTo(target, patrolSpeed))
         {
+            if (hasRecheck) recheckArmed = true;   // bir sonraki noktada son görülen yere uğrayacak
             ChangeState(State.Patrol);
         }
     }
@@ -456,6 +491,7 @@ public class GuardAI : MonoBehaviour, IDetector
         body.linearVelocity = Vector2.zero;
         sensor.FacingAngle = startFacing;
         patrolIndex = 0;
+        hasRecheck = recheckArmed = lastLegWasDoubleBack = false;
         Detection = 0f;
         knowsHidingSpot = false;
         seenLastFrame = false;
