@@ -1,11 +1,14 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 /// <summary>
 /// Hack ekranı: terminal açınca bulmacayı gösterir ve oyunu durdurur.
 /// ESC ile çözmeden çıkılabilir (ESC'yi PauseMenu yönetir); çözülünce kısa bir "ERİŞİM SAĞLANDI" mesajından sonra kapanır.
+/// Bulmacalar türlerine göre bulunur; panelde olmayan bulmaca sınıfları açılışta kodla oluşturulur
+/// (yeni bulmaca eklemek için bkz. HackingPuzzle açıklaması).
 /// </summary>
 public class HackingScreen : MonoBehaviour
 {
@@ -21,6 +24,7 @@ public class HackingScreen : MonoBehaviour
 
     private HackingPuzzle activePuzzle;
     private Action onSolved;
+    private readonly List<HackingPuzzle> puzzles = new List<HackingPuzzle>();
 
     public bool IsOpen => panel != null && panel.activeSelf;
     public HackingPuzzle ActivePuzzle => activePuzzle;
@@ -37,7 +41,53 @@ public class HackingScreen : MonoBehaviour
 
     private void Awake()
     {
+        CollectPuzzles();
         if (panel != null) panel.SetActive(false);
+    }
+
+    /// <summary>Paneldeki bulmacaları toplar, eksik bulmaca sınıflarını oluşturur.</summary>
+    private void CollectPuzzles()
+    {
+        puzzles.Clear();
+        if (nodeLinkPuzzle != null) puzzles.Add(nodeLinkPuzzle);
+        if (passwordPuzzle != null) puzzles.Add(passwordPuzzle);
+        if (panel != null)
+            foreach (HackingPuzzle p in panel.GetComponentsInChildren<HackingPuzzle>(true))
+                if (!puzzles.Contains(p)) puzzles.Add(p);
+
+        var present = new HashSet<Type>();
+        foreach (HackingPuzzle p in puzzles) present.Add(p.GetType());
+
+        foreach (Type t in typeof(HackingPuzzle).Assembly.GetTypes())
+        {
+            if (t.IsAbstract || !typeof(HackingPuzzle).IsAssignableFrom(t) || present.Contains(t)) continue;
+            puzzles.Add(CreatePuzzle(t));
+        }
+    }
+
+    private HackingPuzzle CreatePuzzle(Type type)
+    {
+        var go = new GameObject(type.Name, typeof(RectTransform));
+        go.SetActive(false);
+        var rt = (RectTransform)go.transform;
+        // Düğüm bağlama bulmacasıyla aynı alanı kaplasın (başlık ve durum yazısının arası).
+        if (nodeLinkPuzzle != null && nodeLinkPuzzle.transform is RectTransform reference)
+        {
+            rt.SetParent(reference.parent, false);
+            rt.anchorMin = reference.anchorMin;
+            rt.anchorMax = reference.anchorMax;
+            rt.pivot = reference.pivot;
+            rt.sizeDelta = reference.sizeDelta;
+            rt.anchoredPosition = reference.anchoredPosition;
+        }
+        else
+        {
+            rt.SetParent(panel != null ? panel.transform : transform, false);
+            rt.anchorMin = new Vector2(0.15f, 0.15f);
+            rt.anchorMax = new Vector2(0.85f, 0.8f);
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+        }
+        return (HackingPuzzle)go.AddComponent(type);
     }
 
     public void Open(PuzzleType type, string config, Action solvedCallback)
@@ -51,12 +101,12 @@ public class HackingScreen : MonoBehaviour
 
         onSolved = solvedCallback;
         panel.SetActive(true);
-        SetTexts(type);
+        titleText.text = activePuzzle.Title;
+        instructionsText.text = activePuzzle.Instructions;
         statusText.text = "BAĞLANTI BEKLENİYOR...";
         statusText.color = new Color(0.6f, 1f, 0.7f);
 
-        SetPuzzleVisible(nodeLinkPuzzle, activePuzzle == nodeLinkPuzzle);
-        SetPuzzleVisible(passwordPuzzle, activePuzzle == passwordPuzzle);
+        foreach (HackingPuzzle p in puzzles) SetPuzzleVisible(p, p == activePuzzle);
         activePuzzle.Solved += HandleSolved;
         activePuzzle.Begin(config);
         AudioManager.Play(SfxId.HackOpen);
@@ -103,26 +153,9 @@ public class HackingScreen : MonoBehaviour
 
     private HackingPuzzle GetPuzzle(PuzzleType type)
     {
-        switch (type)
-        {
-            case PuzzleType.NodeLink: return nodeLinkPuzzle;
-            case PuzzleType.Password: return passwordPuzzle;
-            default: return null;
-        }
-    }
-
-    private void SetTexts(PuzzleType type)
-    {
-        switch (type)
-        {
-            case PuzzleType.NodeLink:
-                titleText.text = "TERMİNAL // DÜĞÜM BAĞLAMA";
-                instructionsText.text = "Aynı renkteki düğümleri fareyle sürükleyerek bağla. Hatlar kesişemez.\nESC: çık";
-                break;
-            case PuzzleType.Password:
-                titleText.text = "TERMİNAL // ŞİFRE GİRİŞİ";
-                instructionsText.text = "Haritadaki bilgisayarlardan topladığın şifre parçalarını sırayla gir.\nKlavyeden 0-9 / A-F yazabilirsin. Enter: gir, ESC: çık";
-                break;
-        }
+        if (puzzles.Count == 0) CollectPuzzles();
+        foreach (HackingPuzzle p in puzzles)
+            if (p != null && p.Kind == type) return p;
+        return null;
     }
 }

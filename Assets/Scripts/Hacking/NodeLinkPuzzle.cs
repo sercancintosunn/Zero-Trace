@@ -11,6 +11,10 @@ using UnityEngine.UI;
 /// </summary>
 public class NodeLinkPuzzle : HackingPuzzle
 {
+    public override PuzzleType Kind => PuzzleType.NodeLink;
+    public override string Title => "TERMİNAL // DÜĞÜM BAĞLAMA";
+    public override string Instructions => "Aynı renkteki düğümleri fareyle sürükleyerek bağla. Hatlar kesişemez.\nESC: çık";
+
     [SerializeField] private RectTransform gridRoot;
     [SerializeField] private Sprite nodeSprite;
     [SerializeField, Min(20f)] private float cellSize = 88f;

@@ -13,7 +13,13 @@ EditorBuildSettings:
     guid: ef0ae6a6dbb572542ab258859b5afdaa
   - enabled: 1
     path: Assets/Scenes/Bolum2_Cursor.unity
-    guid: 00000000000000000000000000000000
+    guid: 5c71f8ced62caa74299e4d6887ca9de2
+  - enabled: 1
+    path: Assets/Scenes/Bolum3_Codex.unity
+    guid: ee178486924953e48b3784710c3c9ab1
+  - enabled: 1
+    path: Assets/Scenes/Bolum4_Claude.unity
+    guid: d2162b2f2879d9c43b643107e7aee7bf
   - enabled: 1
     path: Assets/Scenes/PrototipBolum.unity
     guid: 501625da582576341b0c4cbfe7ae6cfd
