@@ -32,6 +32,8 @@ public class PlayerHiding : MonoBehaviour
 
         IsHidden = true;
         CurrentSpot = spot;
+        AudioManager.Play(SfxId.LockerIn);
+        Fx.Punch(spot.transform, 0.12f);
         exitPosition = body.position;
 
         controller.CanMove = false;
@@ -48,6 +50,7 @@ public class PlayerHiding : MonoBehaviour
         if (!IsHidden) return;
 
         IsHidden = false;
+        if (returnToEntrance) AudioManager.Play(SfxId.LockerOut);
         CurrentSpot = null;
 
         body.simulated = true;

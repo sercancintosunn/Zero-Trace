@@ -15,6 +15,8 @@ public class Pickup : MonoBehaviour, IInteractable
 
         inventory.Add(itemType, amount);
         ScreenMessage.Show($"{itemType.DisplayName()} alındı ({inventory.GetCount(itemType)})");
+        AudioManager.Play(SfxId.Pickup);
+        if (TryGetComponent(out SpriteRenderer sr)) Fx.Pop(sr.sprite, transform.position, new Color(1f, 0.9f, 0.4f));
         Destroy(gameObject);
     }
 }

@@ -26,6 +26,8 @@ public class Checkpoint : MonoBehaviour
         if (current != null) current.SetColor(current.inactiveColor);
         current = this;
         SetColor(activeColor);
+        AudioManager.Play(SfxId.Checkpoint, 0.8f);
+        Fx.Punch(transform, 0.15f, 0.3f);
         Debug.Log("Kontrol noktası kaydedildi: " + name);
     }
 

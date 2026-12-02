@@ -20,6 +20,8 @@ public class DoorController : MonoBehaviour, IInteractable
         if (!unlocked)
         {
             ScreenMessage.Show($"Kapı kilitli: {requiredItem.DisplayName()} gerekli.");
+            AudioManager.PlayAt(SfxId.DoorLocked, transform.position);
+            Fx.Wobble(transform);
             return;
         }
 
@@ -31,6 +33,8 @@ public class DoorController : MonoBehaviour, IInteractable
     public void Open()
     {
         IsOpen = true;
+        AudioManager.PlayAt(SfxId.DoorOpen, transform.position);
+        if (TryGetComponent(out SpriteRenderer sr)) Fx.SlideOpen(sr);
         gameObject.SetActive(false);
     }
 }
