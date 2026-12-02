@@ -1,22 +1,41 @@
 using System;
 using UnityEngine;
 
-/// <summary>Hack bulmaca türleri. Her bölümün kendi türü olacak.</summary>
+/// <summary>Hack bulmaca türleri. Her bölümün kendi türü var.</summary>
 public enum PuzzleType
 {
-    NodeLink,
-    Password
+    NodeLink,   // Bölüm 1: renkli düğüm bağlama
+    Password,   // Bölüm 2: şifre parçaları
+    Binary,     // Bölüm 3: ikili desen
+    CodeOrder,  // Bölüm 4: kod satırlarını sıralama
 }
 
 /// <summary>
 /// Bütün hack bulmacalarının ortak temeli. Terminal bulmacayı bir metin ayarıyla başlatır,
 /// bulmaca çözülünce Solved olayını gönderir.
+///
+/// YENİ BULMACA EKLEMEK (GameUI.prefab'a ve HackingScreen.cs'e dokunmadan):
+/// 1. PuzzleType'a tür ekle (yukarıda).
+/// 2. Bu sınıftan türeyen bir sınıf yaz; Kind, Title, Instructions özelliklerini doldur.
+/// 3. Arayüzünü kodla kur (ör. Build içinde, ilk çağrıda): bileşen, hack panelinde düğüm bağlama
+///    bulmacasıyla aynı alanı kaplayan bir RectTransform üstünde oluşturulur; çocuk olarak
+///    TextMeshProUGUI, Image, Button ekleyebilirsin.
+/// HackingScreen açılışta, panelde bulunmayan her bulmaca sınıfını kendisi oluşturur.
 /// </summary>
 public abstract class HackingPuzzle : MonoBehaviour
 {
     public event Action Solved;
 
     public bool IsSolved { get; private set; }
+
+    /// <summary>Bu bulmacanın türü (Terminal'deki puzzleType ile eşleşir).</summary>
+    public abstract PuzzleType Kind { get; }
+
+    /// <summary>Hack ekranının başlığı, ör. "TERMİNAL // DÜĞÜM BAĞLAMA".</summary>
+    public abstract string Title { get; }
+
+    /// <summary>Başlığın altındaki nasıl oynanır yazısı.</summary>
+    public abstract string Instructions { get; }
 
     /// <summary>Bulmacayı verilen ayarla sıfırdan kurar.</summary>
     public void Begin(string config)

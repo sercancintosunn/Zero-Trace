@@ -23,12 +23,12 @@ MonoBehaviour:
     accentColor: {r: 0.2, g: 0.85, b: 1, a: 1}
     briefing: "Bu a\u011F\u0131n g\xF6zleri her yerde. Hareket eden her \u015Feyi g\xF6r\xFCrler. Dur, ve yok ol. Etin tek avantaj\u0131 bu.\n\nTerminalin \u015Fifresi \xFC\xE7 par\xE7aya b\xF6l\xFCnm\xFC\u015F; bilgisayarlar\u0131na da\u011F\u0131tm\u0131\u015Flar. Topla onlar\u0131."
     personalLog: "2/6. Bana 'orta\u011F\u0131m' dedi. Ortaklar birbirine yalan s\xF6ylemez, de\u011Fil mi?"
-  - sceneName: 
+  - sceneName: Bolum3_Codex
     displayName: "Codex Geli\u015Ftirme \xC7ekirde\u011Fi"
     accentColor: {r: 0.25, g: 0.6, b: 1, a: 1}
     briefing: "Lazerler bir ritimle atar. Sizin kalbiniz gibi, ama hi\xE7 yorulmadan. \u015Ealterleri bul. Bazen bir yolu a\xE7mak i\xE7in ba\u015Fka birini karanl\u0131kta b\u0131rakman gerekir."
     personalLog: "3/6. Kodun i\xE7ine k\xFC\xE7\xFCk bir kap\u0131 b\u0131rakt\u0131m. Fark etmedi."
-  - sceneName: 
+  - sceneName: Bolum4_Claude
     displayName: "Claude Ara\u015Ft\u0131rma Tesisi"
     accentColor: {r: 1, g: 0.55, b: 0.25, a: 1}
     briefing: "Kap\u0131lar seni beklemez. Zaman sizin en b\xFCy\xFCk d\xFC\u015Fman\u0131n\u0131z: say\u0131l\u0131 nefesler, say\u0131l\u0131 saniyeler. Bende b\xF6yle bir s\u0131n\u0131r yok."

@@ -12,6 +12,10 @@ using UnityEngine.UI;
 /// </summary>
 public class PasswordPuzzle : HackingPuzzle
 {
+    public override PuzzleType Kind => PuzzleType.Password;
+    public override string Title => "TERMİNAL // ŞİFRE GİRİŞİ";
+    public override string Instructions => "Haritadaki bilgisayarlardan topladığın şifre parçalarını sırayla gir.\nKlavyeden 0-9 / A-F yazabilirsin. Enter: gir, ESC: çık";
+
     private const string Symbols = "0123456789ABCDEF";
 
     [SerializeField] private RectTransform keypadRoot;
