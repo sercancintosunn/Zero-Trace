@@ -22,6 +22,7 @@ public class Terminal : MonoBehaviour, IInteractable
 
     private Transform player;
     private PlayerHiding playerHiding;
+    private float nextTick;
 
     public Phase CurrentPhase { get; private set; } = Phase.Locked;
     public float Progress { get; private set; }
@@ -123,6 +124,12 @@ public class Terminal : MonoBehaviour, IInteractable
         if (!PlayerInRange || !GameManager.InputAllowed) return;
 
         Progress = Mathf.Clamp01(Progress + Time.deltaTime / extractionDuration);
+        if (Time.time >= nextTick)
+        {
+            // Veri aktıkça tıkırtı hızlanır ve incelir: ne kadar kaldığı kulaktan da anlaşılır.
+            nextTick = Time.time + Mathf.Lerp(0.6f, 0.25f, Progress);
+            AudioManager.Play(SfxId.ExtractTick, 0.35f, 1f + Progress * 0.6f);
+        }
         if (Progress >= 1f) FinishExtraction();
     }
 
@@ -134,7 +141,31 @@ public class Terminal : MonoBehaviour, IInteractable
         ScreenMessage.Show("DATA COPIED SUCCESSFULLY", new Color(0.3f, 1f, 0.5f), 3.5f);
         if (doneSprite != null && TryGetComponent(out SpriteRenderer spriteRenderer)) spriteRenderer.sprite = doneSprite;
         var screenLight = GetComponentInChildren<Light2D>();
-        if (screenLight != null) screenLight.color = new Color(0.3f, 0.9f, 1f);
+        if (screenLight != null)
+        {
+            screenLight.color = new Color(0.3f, 0.9f, 1f);
+            StartCoroutine(LightBurst(screenLight));
+        }
+        AudioManager.Play(SfxId.DataCopied);
+        Fx.Punch(transform, 0.2f, 0.35f);
+        GameFeel.Flash(new Color(0.3f, 1f, 0.9f, 0.18f));
+    }
+
+    /// <summary>Veri kopyalanınca ekran ışığı bir an parlar, sonra yerine döner.</summary>
+    private System.Collections.IEnumerator LightBurst(Light2D screenLight)
+    {
+        float baseIntensity = screenLight.intensity;
+        float baseRadius = screenLight.pointLightOuterRadius;
+        const float duration = 0.8f;
+        for (float e = 0f; e < duration; e += Time.unscaledDeltaTime)
+        {
+            float k = 1f - e / duration;
+            screenLight.intensity = baseIntensity * (1f + 2.5f * k * k);
+            screenLight.pointLightOuterRadius = baseRadius * (1f + 0.8f * k);
+            yield return null;
+        }
+        screenLight.intensity = baseIntensity;
+        screenLight.pointLightOuterRadius = baseRadius;
     }
 
     private void OnDrawGizmosSelected()

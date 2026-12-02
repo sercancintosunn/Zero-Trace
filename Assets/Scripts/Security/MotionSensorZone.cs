@@ -32,6 +32,7 @@ public class MotionSensorZone : MonoBehaviour, IDetector
 
     private LineRenderer border;
     private Light2D zoneLight;
+    private float nextTick;
 
     public float Detection { get; private set; }
     public bool IsAlerted => cooldown > 0f;
@@ -81,6 +82,12 @@ public class MotionSensorZone : MonoBehaviour, IDetector
                       playerBody != null && playerBody.linearVelocity.magnitude > moveThreshold;
 
         Detection = Mathf.Clamp01(Detection + (moving ? dt / fillTime : -dt / drainTime));
+        if (moving && cooldown <= 0f && Time.time >= nextTick)
+        {
+            // Bölge dolarken bip sesleri sıklaşır ve tizleşir.
+            nextTick = Time.time + Mathf.Lerp(0.3f, 0.08f, Detection);
+            AudioManager.Play(SfxId.MotionTick, 0.5f, 1f + Detection * 0.5f);
+        }
 
         if (Detection >= 1f && cooldown <= 0f)
         {

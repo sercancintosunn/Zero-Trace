@@ -53,6 +53,7 @@ public class PasswordPuzzle : HackingPuzzle
         if (Symbols.IndexOf(symbol) < 0 || entered.Length >= password.Length) return;
         entered.Append(symbol);
         Refresh();
+        AudioManager.Play(SfxId.KeyPress);
     }
 
     public void Backspace()
@@ -60,6 +61,7 @@ public class PasswordPuzzle : HackingPuzzle
         if (IsSolved || entered.Length == 0) return;
         entered.Length--;
         Refresh();
+        AudioManager.Play(SfxId.KeyPress, 0.7f, 0.85f);
     }
 
     public void Submit()
@@ -73,6 +75,7 @@ public class PasswordPuzzle : HackingPuzzle
         }
         entered.Clear();
         errorUntil = Time.unscaledTime + 1.2f;
+        AudioManager.Play(SfxId.HackWrong);
         Refresh();
     }
 

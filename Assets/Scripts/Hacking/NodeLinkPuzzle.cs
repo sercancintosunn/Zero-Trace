@@ -114,6 +114,7 @@ public class NodeLinkPuzzle : HackingPuzzle
             paths[node].Clear();
             paths[node].Add(cell);
             Refresh();
+            AudioManager.Play(SfxId.HackNode, 0.6f);
             return true;
         }
 
@@ -156,6 +157,8 @@ public class NodeLinkPuzzle : HackingPuzzle
 
         path.Add(cell);
         Refresh();
+        if (IsConnected(activeColor)) AudioManager.Play(SfxId.HackLine);
+        else AudioManager.Play(SfxId.HackNode, 0.25f, 1f + path.Count * 0.03f);
     }
 
     public void EndPath()

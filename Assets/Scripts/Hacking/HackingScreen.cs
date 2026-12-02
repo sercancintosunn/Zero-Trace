@@ -59,6 +59,7 @@ public class HackingScreen : MonoBehaviour
         SetPuzzleVisible(passwordPuzzle, activePuzzle == passwordPuzzle);
         activePuzzle.Solved += HandleSolved;
         activePuzzle.Begin(config);
+        AudioManager.Play(SfxId.HackOpen);
 
         if (GameManager.Instance != null) GameManager.Instance.SetState(GameManager.GameState.Hacking);
     }
@@ -81,6 +82,7 @@ public class HackingScreen : MonoBehaviour
     private void HandleSolved()
     {
         statusText.text = "ERİŞİM SAĞLANDI";
+        AudioManager.Play(SfxId.HackSuccess);
         statusText.color = new Color(0.3f, 1f, 0.5f);
         StartCoroutine(CloseAfterDelay());
     }

@@ -52,6 +52,11 @@ public class CharacterSpriteAnimator : MonoBehaviour
 
     public Direction Facing => direction;
 
+    /// <summary>Ara sahnelerde (asansör girişi/çıkışı) fizik dışı yürüme animasyonunu sürer.</summary>
+    public Vector2? ScriptedVelocity { get; set; }
+
+    public void SetFacing(Direction dir) => direction = dir;
+
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -63,7 +68,7 @@ public class CharacterSpriteAnimator : MonoBehaviour
 
     private void LateUpdate()
     {
-        Vector2 velocity = body != null ? body.linearVelocity : Vector2.zero;
+        Vector2 velocity = ScriptedVelocity ?? (body != null ? body.linearVelocity : Vector2.zero);
         bool moving = velocity.magnitude > moveThreshold;
 
         // Bakış yönü: muhafızda görüş konisinin yönü (koni ile görünüş uyuşsun), oyuncuda hareket yönü.
