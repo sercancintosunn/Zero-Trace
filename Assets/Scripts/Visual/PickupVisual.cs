@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Toplanabilir eşyanın görselini türüne göre seçer (anahtar, erişim kartı, çıkış anahtarı).
@@ -24,6 +25,20 @@ public class PickupVisual : MonoBehaviour
 
         spriteRenderer.sprite = sprite;
         spriteRenderer.color = Color.white; // eski renkli kare tonlaması görseli boyamasın
+
+        // Eşyanın etrafındaki parıltı türüne göre renk alsın (kolay fark edilsin).
+        var glow = GetComponentInChildren<Light2D>();
+        if (glow != null) glow.color = GlowFor(GetComponent<Pickup>().ItemType);
+    }
+
+    private static Color GlowFor(ItemType item)
+    {
+        switch (item)
+        {
+            case ItemType.AccessCard: return new Color(0.35f, 0.6f, 1f);
+            case ItemType.ExitKey: return new Color(0.3f, 1f, 1f);
+            default: return new Color(1f, 0.85f, 0.3f);
+        }
     }
 
     private Sprite SpriteFor(ItemType item)

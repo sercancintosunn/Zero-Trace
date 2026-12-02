@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Hareket algılama bölgesi: oyuncu içinde yürüdükçe (Shift'le de olsa) tespit çubuğu dolar,
@@ -30,6 +31,7 @@ public class MotionSensorZone : MonoBehaviour, IDetector
     [SerializeField, Min(0f)] private float pulseSpeed = 2.5f;
 
     private LineRenderer border;
+    private Light2D zoneLight;
 
     public float Detection { get; private set; }
     public bool IsAlerted => cooldown > 0f;
@@ -40,6 +42,7 @@ public class MotionSensorZone : MonoBehaviour, IDetector
         GetComponent<Collider2D>().isTrigger = true;
         spriteRenderer = GetComponent<SpriteRenderer>();
         CreateBorder();
+        zoneLight = GetComponentInChildren<Light2D>();
 
         GameObject player = GameObject.FindWithTag("Player");
         if (player != null)
@@ -104,6 +107,14 @@ public class MotionSensorZone : MonoBehaviour, IDetector
             Color c = Color.Lerp(borderColor, alertColor, t);
             c.a *= Mathf.Lerp(0.7f, 1f, pulse);
             border.startColor = border.endColor = c;
+        }
+
+        if (zoneLight != null)
+        {
+            Color lc = Color.Lerp(borderColor, alertColor, t);
+            lc.a = 1f;
+            zoneLight.color = lc;
+            zoneLight.intensity = Mathf.Lerp(0.35f, 0.55f, pulse) + t * 0.6f;
         }
     }
 

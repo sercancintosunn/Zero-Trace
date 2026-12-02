@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Ana bilgisayar terminali. E ile hack bulmacasını açar; çözülünce veri çıkarma başlar.
@@ -132,6 +133,8 @@ public class Terminal : MonoBehaviour, IInteractable
         if (GameManager.Instance != null) GameManager.Instance.SetDataCopied();
         ScreenMessage.Show("DATA COPIED SUCCESSFULLY", new Color(0.3f, 1f, 0.5f), 3.5f);
         if (doneSprite != null && TryGetComponent(out SpriteRenderer spriteRenderer)) spriteRenderer.sprite = doneSprite;
+        var screenLight = GetComponentInChildren<Light2D>();
+        if (screenLight != null) screenLight.color = new Color(0.3f, 0.9f, 1f);
     }
 
     private void OnDrawGizmosSelected()
