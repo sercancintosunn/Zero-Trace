@@ -108,7 +108,9 @@ public static class GridPathfinder
         int count = Physics2D.CircleCast(from, agentRadius, delta, solidFilter, castResults, distance);
         for (int i = 0; i < count; i++)
         {
-            if (IsObstacle(castResults[i].collider)) return false;
+            Collider2D hit = castResults[i].collider;
+            if (GameLayers.IsFurniture(hit)) continue; // dekor sesi boğmaz, yön seçimini bozmaz
+            if (IsObstacle(hit)) return false;
         }
         return true;
     }

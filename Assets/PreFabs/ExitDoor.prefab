@@ -118,6 +118,7 @@ GameObject:
   - component: {fileID: 7180482535345342886}
   - component: {fileID: 1417759178002816828}
   - component: {fileID: 2849322750243066975}
+  - component: {fileID: 7401367733651437199}
   m_Layer: 0
   m_Name: ExitDoor
   m_TagString: Untagged
@@ -320,3 +321,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlight
   highlightColor: {r: 1, g: 1, b: 1, a: 1}
   pulseSpeed: 7
+--- !u!114 &7401367733651437199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2249923310577212668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b03441331c3a63c48b60a957c895cdfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorVisual
+  keyFront: {fileID: 21300000, guid: 61de7ddc7de3f984592c73f7832db27e, type: 3}
+  cardFront: {fileID: 21300000, guid: 68f461d2bea074946bc5bf44067df475, type: 3}
+  exitFront: {fileID: 21300000, guid: 615c7ff12c29afb42b6066363ba8639d, type: 3}
+  keySide: {fileID: 21300000, guid: a65d59583368a5542acdc2ebca71363f, type: 3}
+  cardSide: {fileID: 21300000, guid: 57c42866e6d7bde43b2133f031524301, type: 3}
+  exitSide: {fileID: 21300000, guid: f72807d02d9586a4ca5ca92c3e418292, type: 3}

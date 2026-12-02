@@ -70,6 +70,7 @@ public class VisionSensor : MonoBehaviour
 
     private static bool BlocksSight(RaycastHit2D hit)
     {
+        if (GameLayers.IsFurniture(hit.collider)) return false; // dekor görüşü kesmez
         return hit.rigidbody == null || hit.rigidbody.bodyType != RigidbodyType2D.Dynamic;
     }
 
