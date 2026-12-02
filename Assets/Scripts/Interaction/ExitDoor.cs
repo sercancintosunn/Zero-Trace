@@ -7,6 +7,12 @@ public class ExitDoor : MonoBehaviour, IInteractable
 
     public string Prompt => "Tesisten kaç";
 
+    private void Awake()
+    {
+        // Her bölümdeki çıkış kapısı aynı zamanda giriş/kaçış asansörüne bağlanır.
+        if (GetComponent<ElevatorEntrance>() == null) gameObject.AddComponent<ElevatorEntrance>();
+    }
+
     public void Interact(GameObject player)
     {
         GameManager game = GameManager.Instance;
@@ -31,6 +37,12 @@ public class ExitDoor : MonoBehaviour, IInteractable
                 Locked();
                 return;
             }
+        }
+
+        if (TryGetComponent(out ElevatorEntrance elevator))
+        {
+            elevator.PlayOutro();
+            return;
         }
 
         AudioManager.Play(SfxId.DoorOpen);

@@ -19,8 +19,10 @@ public class CheckpointManager : MonoBehaviour
 
     public Vector2 RespawnPoint => respawnPoint;
 
-    /// <summary>Oyuncu doğuş korumasında mı? Sahnede CheckpointManager yoksa false.</summary>
-    public static bool PlayerProtected => Instance != null && Time.time < Instance.protectedUntil;
+    /// <summary>Oyuncu doğuş korumasında ya da giriş/çıkış ara sahnesinde mi?</summary>
+    public static bool PlayerProtected =>
+        (Instance != null && Time.time < Instance.protectedUntil) ||
+        (GameManager.Instance != null && GameManager.Instance.IsCutscene);
 
     private void Awake()
     {
@@ -66,7 +68,7 @@ public class CheckpointManager : MonoBehaviour
     {
         if (playerSprite == null) return;
 
-        bool blinking = PlayerProtected;
+        bool blinking = Time.time < protectedUntil;
         Color color = playerSprite.color;
         color.a = blinking ? (Mathf.Repeat(Time.time * 8f, 1f) < 0.5f ? 0.3f : 1f) : 1f;
         playerSprite.color = color;

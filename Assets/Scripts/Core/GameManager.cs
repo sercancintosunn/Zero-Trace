@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class GameManager : MonoBehaviour
 {
-    public enum GameState { Playing, Hacking, Paused, LevelComplete, GameOver, Briefing }
+    public enum GameState { Playing, Hacking, Paused, LevelComplete, GameOver, Briefing, Intro, Outro }
 
     public const string MainMenuScene = "MainMenu";
 
@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
 
     public GameState State { get; private set; } = GameState.Playing;
     public bool IsPlaying => State == GameState.Playing;
+    public bool IsCutscene => State == GameState.Intro || State == GameState.Outro;
     public bool DataCopied { get; private set; }
     public float LevelTime { get; private set; }
     public int Lives { get; private set; }
@@ -45,11 +46,18 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Aynı bölüm yeniden başlatılınca (Tekrar Dene) brifing tekrar gösterilmesin.
+    // Aynı bölüm yeniden başlatılınca (Tekrar Dene) brifing ve giriş animasyonu tekrar oynatılmasın.
     private static string lastBriefedScene;
+    private static string lastIntroScene;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => lastBriefedScene = null;
+    private static void ResetStatics()
+    {
+        lastBriefedScene = null;
+        lastIntroScene = null;
+    }
+
+    public bool ShouldPlayIntro => lastIntroScene != SceneManager.GetActiveScene().name;
 
     public bool HasNextLevel
     {
@@ -94,14 +102,49 @@ public class GameManager : MonoBehaviour
         if (data != null && !string.IsNullOrEmpty(data.briefing) && lastBriefedScene != scene)
         {
             lastBriefedScene = scene;
+            if (ShouldPlayIntro && ElevatorEntrance.Instance != null)
+                ElevatorEntrance.Instance.PrepareForIntro();
             SetState(GameState.Briefing);
+            return;
+        }
+
+        if (ShouldPlayIntro && ElevatorEntrance.Instance != null)
+        {
+            BeginIntro();
         }
     }
 
     /// <summary>Brifing ekranındaki "Görevi Başlat".</summary>
     public void FinishBriefing()
     {
-        if (State == GameState.Briefing) SetState(GameState.Playing);
+        if (State != GameState.Briefing) return;
+        if (ShouldPlayIntro && ElevatorEntrance.Instance != null)
+        {
+            BeginIntro();
+            return;
+        }
+        SetState(GameState.Playing);
+    }
+
+    /// <summary>Bölüm başındaki asansörle geliş ara sahnesini başlatır.</summary>
+    public void BeginIntro()
+    {
+        lastIntroScene = SceneManager.GetActiveScene().name;
+        SetState(GameState.Intro);
+        if (ElevatorEntrance.Instance != null) ElevatorEntrance.Instance.PlayIntro();
+        else SetState(GameState.Playing);
+    }
+
+    /// <summary>Asansör girişi bitince (ya da geçilince) kontrolü oyuncuya verir.</summary>
+    public void FinishIntro()
+    {
+        if (State == GameState.Intro) SetState(GameState.Playing);
+    }
+
+    /// <summary>Çıkış asansörüne biniş ara sahnesini başlatır (süre durur, oyuncu korunur).</summary>
+    public void BeginOutro()
+    {
+        if (State == GameState.Playing) SetState(GameState.Outro);
     }
 
     private void Update()
@@ -113,7 +156,7 @@ public class GameManager : MonoBehaviour
     {
         if (State == newState) return;
         State = newState;
-        Time.timeScale = newState == GameState.Playing ? 1f : 0f;
+        Time.timeScale = (newState == GameState.Playing || newState == GameState.Intro || newState == GameState.Outro) ? 1f : 0f;
         StateChanged?.Invoke(newState);
     }
 
@@ -162,7 +205,8 @@ public class GameManager : MonoBehaviour
 
     public void LoadMainMenu()
     {
-        lastBriefedScene = null; // menüden tekrar girilince brifing yeniden gösterilsin
+        lastBriefedScene = null; // menüden tekrar girilince brifing ve asansör girişi yeniden oynatılsın
+        lastIntroScene = null;
         LoadScene(MainMenuScene);
     }
 

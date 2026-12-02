@@ -22,8 +22,12 @@ public class ArtImportSettings : AssetPostprocessor
     // Sürüm artınca bütün görseller yeniden içe aktarılır.
     public override uint GetVersion() => 2;
 
+    private static bool IsArtPng(string path) =>
+        path.EndsWith(".png") &&
+        (path.StartsWith("Assets/Art/") || path.StartsWith("Assets/Resources/Art/"));
+
     private static bool UsesPalette(string path) =>
-        path.StartsWith("Assets/Art/") && path.EndsWith(".png") &&
+        IsArtPng(path) &&
         !path.Contains("/Characters/") && !path.StartsWith("Assets/Art/Palette/");
 
     private void OnPostprocessTexture(Texture2D texture)
@@ -106,7 +110,7 @@ public class ArtImportSettings : AssetPostprocessor
 
     private void OnPreprocessTexture()
     {
-        if (!assetPath.StartsWith("Assets/Art/") || !assetPath.EndsWith(".png")) return;
+        if (!IsArtPng(assetPath)) return;
 
         var importer = (TextureImporter)assetImporter;
         importer.textureType = TextureImporterType.Sprite;

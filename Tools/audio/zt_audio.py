@@ -492,6 +492,54 @@ def sfx_heartbeat():
     return out
 
 
+def sfx_elevator_arrive():
+    """Asansör kabininin yavaşlayarak durması: alçalan motor uğultusu + mekanik fren tok sesi."""
+    dur = 1.15
+    tt = t_axis(dur)
+    hum_freq = sweep(138, 62, dur, "exp")
+    hum = (osc(hum_freq, dur, "saw") * 0.35 + osc(hum_freq * 0.5, dur, "sine") * 0.65)
+    hum = lp(hum, 260) * env(dur, a=0.06, d=0.1, s=0.75, hold=0.75, r=0.22)
+    cable = bp(noise(dur), 320, 1200) * 0.14 * env(dur, a=0.05, d=0.1, s=0.6, hold=0.75, r=0.2)
+    out = hum + cable
+    # Sonda tok mekanik fren / durma darbesi
+    d_clunk = 0.22
+    clunk = lp(osc(sweep(115, 36, d_clunk), d_clunk) * 0.9 + bp(noise(d_clunk), 180, 900) * 0.35, 420) * decay(d_clunk, 18)
+    idx = int(0.92 * SR)
+    out[idx:idx + len(clunk)] += clunk[:len(out) - idx]
+    return drive(out, 1.4)
+
+
+def sfx_elevator_ding():
+    """Klasik tesis asansörü varış zili: iki metalik armonik çınlama."""
+    dur = 0.85
+    out = np.zeros(int(dur * SR))
+    for start, base_f, amp in ((0.0, note("G5"), 0.85), (0.14, note("C6"), 1.0)):
+        d = dur - start
+        tt = t_axis(d)
+        bell = (np.sin(2 * np.pi * base_f * tt) * np.exp(-tt * 4.8)
+                + 0.42 * np.sin(2 * np.pi * base_f * 2.01 * tt) * np.exp(-tt * 7.5)
+                + 0.18 * np.sin(2 * np.pi * base_f * 3.03 * tt) * np.exp(-tt * 12.0))
+        hit = bp(noise(0.025), 2400, 6500) * decay(0.025, 140) * 0.25
+        sig = mix(bell * amp, hit)
+        i = int(start * SR)
+        out[i:i + len(sig)] += sig[:len(out) - i]
+    return out
+
+
+def sfx_elevator_doors():
+    """Çelik asansör kapılarının kayarak açılması/kapanması: pnömatik tıslama + ray sürtünmesi + kilit."""
+    dur = 0.55
+    hiss = bp(noise(dur), 1600, 5200) * 0.28 * env(dur, a=0.03, d=0.12, s=0.35, hold=0.22, r=0.16)
+    rail = bp(noise(dur), 240, 850) * 0.45 * env(dur, a=0.04, d=0.1, s=0.65, hold=0.25, r=0.15)
+    motor = lp(osc(sweep(190, 145, dur), dur, "tri"), 380) * 0.22 * env(dur, a=0.03, d=0.08, s=0.5, hold=0.28, r=0.14)
+    out = hiss + rail + motor
+    d_latch = 0.08
+    latch = bp(noise(d_latch), 700, 2600) * decay(d_latch, 45) * 0.5 + osc(sweep(160, 75, d_latch), d_latch) * decay(d_latch, 35) * 0.4
+    idx = int(0.45 * SR)
+    out[idx:idx + len(latch)] += latch[:len(out) - idx]
+    return out
+
+
 # ---------------------------------------------------------------- çalıştır
 
 SFX = {
@@ -506,9 +554,12 @@ SFX = {
     "motion_tick": sfx_motion_tick, "ui_click": sfx_ui_click,
     "level_complete": sfx_level_complete, "game_over": sfx_game_over,
     "heartbeat": sfx_heartbeat,
+    "elevator_arrive": sfx_elevator_arrive,
+    "elevator_ding": sfx_elevator_ding,
+    "elevator_doors": sfx_elevator_doors,
 }
 LOOPING = {"alarm", "heartbeat"}
-RESOURCES_SFX = {"heartbeat"}
+RESOURCES_SFX = {"heartbeat", "elevator_arrive", "elevator_ding", "elevator_doors"}
 MUSIC = {"music_base": music_base, "music_tension": music_tension, "music_chase": music_chase}
 
 if __name__ == "__main__":
@@ -517,7 +568,7 @@ if __name__ == "__main__":
         if name not in LOOPING:
             x = fade_tail(fade_head(x, 2), 6)  # tık sesi olmasın
         save(os.path.join(SFX_DIR, name + ".wav"), x)
-    # Resources/Audio altından doğrudan yüklenen klipler (AudioManager).
+    # Resources/Audio altından doğrudan yüklenen klipler (AudioManager & ElevatorEntrance).
     import shutil
     res = os.path.join(ROOT, "Assets", "Resources", "Audio")
     os.makedirs(res, exist_ok=True)
