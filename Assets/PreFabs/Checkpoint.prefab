@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 85fa25735b7826d4190d3ea8506497d4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -152,5 +152,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2cfa3de2c8b839459e7f0b00764a274, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
-  inactiveColor: {r: 0.2, g: 1, b: 0.4, a: 0.12}
-  activeColor: {r: 0.2, g: 1, b: 0.4, a: 0.35}
+  inactiveColor: {r: 1, g: 1, b: 1, a: 0.35}
+  activeColor: {r: 1, g: 1, b: 1, a: 0.95}

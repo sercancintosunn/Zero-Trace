@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 6, y: 6, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -83,12 +83,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  m_Color: {r: 0.2, g: 0.85, b: 1, a: 0.12}
+  m_Sprite: {fileID: 21300000, guid: aa2e1a98103779e4b8ad23e11dc0e52a, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.55}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_DrawMode: 2
+  m_Size: {x: 6, y: 6}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -133,12 +133,12 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
+    newSize: {x: 6, y: 6}
     adaptiveTilingThreshold: 0.5
-    drawMode: 0
+    drawMode: 2
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 6, y: 6}
   m_EdgeRadius: 0
 --- !u!114 &7508045165313760634
 MonoBehaviour:
@@ -156,5 +156,9 @@ MonoBehaviour:
   drainTime: 1.2
   alarmCooldown: 3
   moveThreshold: 0.3
-  calmColor: {r: 0.2, g: 0.85, b: 1, a: 0.12}
-  alertColor: {r: 1, g: 0.15, b: 0.15, a: 0.4}
+  calmColor: {r: 1, g: 1, b: 1, a: 0.55}
+  alertColor: {r: 1, g: 0.2, b: 0.2, a: 0.95}
+  borderMaterial: {fileID: 2100000, guid: eb7efd10db9a71b40be639454456fa9b, type: 2}
+  borderColor: {r: 0.3, g: 0.95, b: 1, a: 0.9}
+  borderWidth: 0.12
+  pulseSpeed: 2.5
