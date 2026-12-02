@@ -88,6 +88,8 @@ public class PlayerInteraction : MonoBehaviour
             Collider2D hit = reachHits[i].collider;
             if (hit.transform == target.transform || hit.transform.IsChildOf(target.transform)) return true;
 
+            if (GameLayers.IsFurniture(hit)) continue; // masanın üstünden uzanılabilir
+
             Rigidbody2D hitBody = hit.attachedRigidbody;
             if (hitBody != null && hitBody.bodyType == RigidbodyType2D.Dynamic) continue; // oyuncu, muhafız
 
