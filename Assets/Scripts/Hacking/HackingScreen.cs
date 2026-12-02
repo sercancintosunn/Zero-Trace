@@ -93,6 +93,7 @@ public class HackingScreen : MonoBehaviour
         Action callback = onSolved;
         Close();
         callback?.Invoke();
+        ZeroComms.Comment(Lines.ZeroHackSolved);
     }
 
     private static void SetPuzzleVisible(HackingPuzzle puzzle, bool visible)

@@ -31,6 +31,7 @@ public class CodeFragment : MonoBehaviour, IInteractable
 
         terminal.RevealFragment(fragmentIndex);
         AudioManager.Play(SfxId.FragmentRead);
+        ZeroComms.Maybe(Lines.ZeroFragment, 0.6f);
         Fx.Punch(transform, 0.15f);
         ScreenMessage.Show($"Şifre parçası {fragmentIndex + 1}/{fragments.Length}: <b>{fragments[fragmentIndex]}</b>",
                            new Color(0.4f, 0.9f, 1f), 3.5f);
