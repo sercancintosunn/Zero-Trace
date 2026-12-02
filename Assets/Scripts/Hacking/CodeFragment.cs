@@ -9,7 +9,7 @@ public class CodeFragment : MonoBehaviour, IInteractable
     [SerializeField] private Terminal terminal;
     [Tooltip("Şifredeki sıra (0 = ilk parça).")]
     [SerializeField, Min(0)] private int fragmentIndex;
-    [SerializeField] private Color readColor = new Color(0.2f, 0.5f, 0.6f);
+    [SerializeField] private Color readColor = new Color(0.45f, 0.55f, 0.6f);
 
     private SpriteRenderer spriteRenderer;
 

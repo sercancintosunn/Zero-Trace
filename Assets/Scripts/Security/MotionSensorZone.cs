@@ -12,14 +12,24 @@ public class MotionSensorZone : MonoBehaviour, IDetector
     [SerializeField, Min(0.05f)] private float drainTime = 1.2f;
     [SerializeField, Min(0.1f)] private float alarmCooldown = 3f;
     [SerializeField, Min(0f)] private float moveThreshold = 0.3f;
-    [SerializeField] private Color calmColor = new Color(0.2f, 0.85f, 1f, 0.12f);
-    [SerializeField] private Color alertColor = new Color(1f, 0.15f, 0.15f, 0.4f);
+    [SerializeField] private Color calmColor = new Color(1f, 1f, 1f, 0.55f);
+    [SerializeField] private Color alertColor = new Color(1f, 0.2f, 0.2f, 0.95f);
 
     private Rigidbody2D playerBody;
     private PlayerHiding playerHiding;
     private SpriteRenderer spriteRenderer;
     private bool playerInside;
     private float cooldown;
+
+    [Header("Belirginlik")]
+    [Tooltip("Bölgenin kenarına çizilen çerçeve (boşsa çerçeve çizilmez).")]
+    [SerializeField] private Material borderMaterial;
+    [SerializeField] private Color borderColor = new Color(0.3f, 0.95f, 1f, 0.9f);
+    [SerializeField, Min(0.01f)] private float borderWidth = 0.12f;
+    [Tooltip("Sakinken ızgara bu hızla soluk-parlak nabız atar; bölgenin varlığı göze çarpsın.")]
+    [SerializeField, Min(0f)] private float pulseSpeed = 2.5f;
+
+    private LineRenderer border;
 
     public float Detection { get; private set; }
     public bool IsAlerted => cooldown > 0f;
@@ -29,6 +39,7 @@ public class MotionSensorZone : MonoBehaviour, IDetector
     {
         GetComponent<Collider2D>().isTrigger = true;
         spriteRenderer = GetComponent<SpriteRenderer>();
+        CreateBorder();
 
         GameObject player = GameObject.FindWithTag("Player");
         if (player != null)
@@ -78,9 +89,44 @@ public class MotionSensorZone : MonoBehaviour, IDetector
 
     private void LateUpdate()
     {
-        if (spriteRenderer == null) return;
         float t = IsAlerted ? 1f : Detection;
-        spriteRenderer.color = Color.Lerp(calmColor, alertColor, t);
+        float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * pulseSpeed);
+
+        if (spriteRenderer != null)
+        {
+            Color calm = calmColor;
+            calm.a *= Mathf.Lerp(0.6f, 1f, pulse);
+            spriteRenderer.color = Color.Lerp(calm, alertColor, t);
+        }
+
+        if (border != null)
+        {
+            Color c = Color.Lerp(borderColor, alertColor, t);
+            c.a *= Mathf.Lerp(0.7f, 1f, pulse);
+            border.startColor = border.endColor = c;
+        }
+    }
+
+    /// <summary>Bölgenin çevresine dikdörtgen çerçeve çizer (collider boyutuna göre).</summary>
+    private void CreateBorder()
+    {
+        if (borderMaterial == null || !(GetComponent<Collider2D>() is BoxCollider2D box)) return;
+
+        var go = new GameObject("Border");
+        go.transform.SetParent(transform, false);
+        border = go.AddComponent<LineRenderer>();
+        border.sharedMaterial = borderMaterial;
+        border.useWorldSpace = false;
+        border.loop = true;
+        border.positionCount = 4;
+        border.widthMultiplier = borderWidth;
+        border.sortingOrder = (spriteRenderer != null ? spriteRenderer.sortingOrder : 0) + 1;
+
+        Vector2 h = box.size * 0.5f, o = box.offset;
+        border.SetPosition(0, new Vector3(o.x - h.x, o.y - h.y));
+        border.SetPosition(1, new Vector3(o.x - h.x, o.y + h.y));
+        border.SetPosition(2, new Vector3(o.x + h.x, o.y + h.y));
+        border.SetPosition(3, new Vector3(o.x + h.x, o.y - h.y));
     }
 
     private void ResetState()

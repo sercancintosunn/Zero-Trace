@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7080957938043882539}
   - component: {fileID: 6246564375983243452}
   - component: {fileID: 615918312675814944}
+  - component: {fileID: 8057909619497262352}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -87,9 +88,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d15306df6a3ecfc46a386a6597dd7361, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -230,6 +231,77 @@ MonoBehaviour:
   ring: {fileID: 6706373715068283620}
   ringColor: {r: 1, g: 1, b: 1, a: 0.35}
   ringDuration: 0.35
+--- !u!114 &8057909619497262352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3404463954969592382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dae2e01fc824954e98ed57e813589b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterSpriteAnimator
+  idle:
+    south:
+    - {fileID: 1328665861, guid: aca0cb82695674245ae44d254b89d932, type: 3}
+    - {fileID: -1458167600, guid: aca0cb82695674245ae44d254b89d932, type: 3}
+    - {fileID: -1705947879, guid: aca0cb82695674245ae44d254b89d932, type: 3}
+    - {fileID: 961671843, guid: aca0cb82695674245ae44d254b89d932, type: 3}
+    north:
+    - {fileID: -932814935, guid: 7d6057e274c1e39469811b8d5de7d7bc, type: 3}
+    - {fileID: -122758127, guid: 7d6057e274c1e39469811b8d5de7d7bc, type: 3}
+    - {fileID: 698363656, guid: 7d6057e274c1e39469811b8d5de7d7bc, type: 3}
+    - {fileID: -1090173182, guid: 7d6057e274c1e39469811b8d5de7d7bc, type: 3}
+    east:
+    - {fileID: 1381279500, guid: e83badb4053020e4f9d64e2179555909, type: 3}
+    - {fileID: 1923500797, guid: e83badb4053020e4f9d64e2179555909, type: 3}
+    - {fileID: -874443549, guid: e83badb4053020e4f9d64e2179555909, type: 3}
+    - {fileID: -2040620350, guid: e83badb4053020e4f9d64e2179555909, type: 3}
+    west:
+    - {fileID: -900779031, guid: 60c05623f42a50c4c91df821399587df, type: 3}
+    - {fileID: -832201772, guid: 60c05623f42a50c4c91df821399587df, type: 3}
+    - {fileID: 1470862440, guid: 60c05623f42a50c4c91df821399587df, type: 3}
+    - {fileID: 207928005, guid: 60c05623f42a50c4c91df821399587df, type: 3}
+  walk:
+    south:
+    - {fileID: 121607302, guid: 2b82df1c6022d8647918abdad02e75b1, type: 3}
+    - {fileID: -241350830, guid: 2b82df1c6022d8647918abdad02e75b1, type: 3}
+    - {fileID: 1285940400, guid: 2b82df1c6022d8647918abdad02e75b1, type: 3}
+    - {fileID: 1037307265, guid: 2b82df1c6022d8647918abdad02e75b1, type: 3}
+    - {fileID: -1392743178, guid: 2b82df1c6022d8647918abdad02e75b1, type: 3}
+    - {fileID: 1472580242, guid: 2b82df1c6022d8647918abdad02e75b1, type: 3}
+    north:
+    - {fileID: 153176106, guid: 3ea387c9a241f9e42b3f0bfff79f8fdf, type: 3}
+    - {fileID: -227499987, guid: 3ea387c9a241f9e42b3f0bfff79f8fdf, type: 3}
+    - {fileID: -1285493404, guid: 3ea387c9a241f9e42b3f0bfff79f8fdf, type: 3}
+    - {fileID: 1377842146, guid: 3ea387c9a241f9e42b3f0bfff79f8fdf, type: 3}
+    - {fileID: 996492081, guid: 3ea387c9a241f9e42b3f0bfff79f8fdf, type: 3}
+    - {fileID: -377756963, guid: 3ea387c9a241f9e42b3f0bfff79f8fdf, type: 3}
+    east:
+    - {fileID: 789822450, guid: d2a90b74507c9a34d999c87001806658, type: 3}
+    - {fileID: -793719804, guid: d2a90b74507c9a34d999c87001806658, type: 3}
+    - {fileID: 724919926, guid: d2a90b74507c9a34d999c87001806658, type: 3}
+    - {fileID: 291064686, guid: d2a90b74507c9a34d999c87001806658, type: 3}
+    - {fileID: 217922875, guid: d2a90b74507c9a34d999c87001806658, type: 3}
+    - {fileID: -1378929203, guid: d2a90b74507c9a34d999c87001806658, type: 3}
+    west:
+    - {fileID: -1314285689, guid: 5f1a560a9ae1170469a284627bd52a99, type: 3}
+    - {fileID: 1117028330, guid: 5f1a560a9ae1170469a284627bd52a99, type: 3}
+    - {fileID: 1962746369, guid: 5f1a560a9ae1170469a284627bd52a99, type: 3}
+    - {fileID: 1884723621, guid: 5f1a560a9ae1170469a284627bd52a99, type: 3}
+    - {fileID: -1555367146, guid: 5f1a560a9ae1170469a284627bd52a99, type: 3}
+    - {fileID: 618142039, guid: 5f1a560a9ae1170469a284627bd52a99, type: 3}
+  run:
+    south: []
+    north: []
+    east: []
+    west: []
+  idleFps: 5
+  walkFps: 10
+  runFps: 14
+  moveThreshold: 0.15
 --- !u!1 &8745554260327911028
 GameObject:
   m_ObjectHideFlags: 0

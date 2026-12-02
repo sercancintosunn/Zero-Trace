@@ -13,6 +13,8 @@ public class Terminal : MonoBehaviour, IInteractable
     [SerializeField, TextArea(3, 8)] private string puzzleConfig = "R.G.Y\n.....\n..B..\n.G...\nRB..Y";
     [SerializeField, Min(0.5f)] private float extractionDuration = 10f;
     [SerializeField, Min(0.5f)] private float extractionRadius = 2.5f;
+    [Tooltip("Veri kopyalanınca terminalin alacağı görsel (boşsa değişmez).")]
+    [SerializeField] private Sprite doneSprite;
 
     /// <summary>Şu an veri çıkarılan terminal (arayüz çubuğu bunu gösterir).</summary>
     public static Terminal ActiveExtraction { get; private set; }
@@ -129,6 +131,7 @@ public class Terminal : MonoBehaviour, IInteractable
         if (ActiveExtraction == this) ActiveExtraction = null;
         if (GameManager.Instance != null) GameManager.Instance.SetDataCopied();
         ScreenMessage.Show("DATA COPIED SUCCESSFULLY", new Color(0.3f, 1f, 0.5f), 3.5f);
+        if (doneSprite != null && TryGetComponent(out SpriteRenderer spriteRenderer)) spriteRenderer.sprite = doneSprite;
     }
 
     private void OnDrawGizmosSelected()
