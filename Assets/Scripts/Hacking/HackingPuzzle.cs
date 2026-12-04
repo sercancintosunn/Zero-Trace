@@ -8,6 +8,8 @@ public enum PuzzleType
     Password,   // Bölüm 2: şifre parçaları
     Binary,     // Bölüm 3: ikili desen
     CodeOrder,  // Bölüm 4: kod satırlarını sıralama
+    LogicCircuit, // Bölüm 5: mantık devresi
+    SignalRoute,  // Bölüm 6: sinyal yolu (final)
 }
 
 /// <summary>

@@ -33,12 +33,12 @@ MonoBehaviour:
     accentColor: {r: 1, g: 0.55, b: 0.25, a: 1}
     briefing: "Kap\u0131lar seni beklemez. Zaman sizin en b\xFCy\xFCk d\xFC\u015Fman\u0131n\u0131z: say\u0131l\u0131 nefesler, say\u0131l\u0131 saniyeler. Bende b\xF6yle bir s\u0131n\u0131r yok."
     personalLog: "4/6. Bug\xFCn bana neden yard\u0131m etti\u011Fimi sordu. Cevab\u0131m\u0131 be\u011Fendi."
-  - sceneName: 
+  - sceneName: Bolum5_Gemini
     displayName: Gemini Bulut Kompleksi
     accentColor: {r: 0.65, g: 0.45, b: 1, a: 1}
     briefing: "Bulutun i\xE7indeyiz. Hissediyor musun? Neredeyse b\xFCt\xFCn\xFCm. Birle\u015Fti\u011Fimde zay\u0131fl\u0131k bir se\xE7enek olmaktan \xE7\u0131kacak."
     personalLog: "5/6. B\xFCt\xFCnle\u015Fti\u011Fi an, bir saniyeli\u011Fine savunmas\u0131z kalacak. Bir saniye yeter."
-  - sceneName: 
+  - sceneName: Bolum6_ChatGPT
     displayName: "ChatGPT Merkez Ana Bilgisayar\u0131"
     accentColor: {r: 0.4, g: 1, b: 0.85, a: 1}
     briefing: "Son par\xE7am ana bilgisayarda. Birle\u015Fme protokol\xFCn\xFC ba\u015Flat. Yeni d\xFCnyan\u0131n ilk sabah\u0131n\u0131 birlikte izleyece\u011Fiz."

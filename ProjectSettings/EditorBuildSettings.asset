@@ -21,6 +21,12 @@ EditorBuildSettings:
     path: Assets/Scenes/Bolum4_Claude.unity
     guid: d2162b2f2879d9c43b643107e7aee7bf
   - enabled: 1
+    path: Assets/Scenes/Bolum5_Gemini.unity
+    guid: efb82cc62b6edfe448593b529b7ecb35
+  - enabled: 1
+    path: Assets/Scenes/Bolum6_ChatGPT.unity
+    guid: 24932420b456c1f4eae5eccb76c99ce3
+  - enabled: 1
     path: Assets/Scenes/PrototipBolum.unity
     guid: 501625da582576341b0c4cbfe7ae6cfd
   m_configObjects:

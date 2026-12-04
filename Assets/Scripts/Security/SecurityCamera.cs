@@ -33,6 +33,29 @@ public class SecurityCamera : MonoBehaviour, IDetector
     private float alertTimer;
 
     public float Detection { get; private set; }
+
+    /// <summary>Güvenlik rölesiyle kör edildi mi (bu sürede hiçbir şey görmez).</summary>
+    public bool IsBlind => blindTimer > 0f;
+    public float BlindRemaining => Mathf.Max(0f, blindTimer);
+    private float blindTimer;
+    private GameObject coneObject, ledObject;
+
+    /// <summary>Kamerayı belirli süre kör eder (Bölüm 5 güvenlik rölesi).</summary>
+    public void Blind(float seconds)
+    {
+        blindTimer = Mathf.Max(blindTimer, seconds);
+        Detection = 0f;
+        alertTimer = 0f;
+        SetBlindVisuals(true);
+    }
+
+    private void SetBlindVisuals(bool blind)
+    {
+        if (coneObject == null) { Transform c = transform.Find("VisionCone"); if (c != null) coneObject = c.gameObject; }
+        if (ledObject == null) { Transform l = transform.Find("LedLight"); if (l != null) ledObject = l.gameObject; }
+        if (coneObject != null) coneObject.SetActive(!blind);
+        if (ledObject != null) ledObject.SetActive(!blind);
+    }
     public bool IsAlerted => alertTimer > 0f;
     public bool IsSearching => false;
 
@@ -60,6 +83,14 @@ public class SecurityCamera : MonoBehaviour, IDetector
         float dt = Time.fixedDeltaTime;
         alarmTimer -= dt;
         alertTimer -= dt;
+
+        if (blindTimer > 0f)
+        {
+            blindTimer -= dt;
+            Detection = 0f;
+            if (blindTimer <= 0f) SetBlindVisuals(false);
+            return;
+        }
 
         bool hidden = playerHiding != null && playerHiding.IsHidden;
         bool seesPlayer = !hidden && !CheckpointManager.PlayerProtected && sensor.CanSee(playerBody);

@@ -141,6 +141,47 @@ public static class Lines
         "Karanlık ve dar. İnsanların en verimli olduğu ortam bu mu?",
     };
 
+    public static readonly string[] ZeroRelay =
+    {
+        "Kameraları kör ettin. Gözleri kapatmak; sizin türün en eski numarası.",
+        "On beş saniye. Sizin için uzun bir süre, benim için bir ömür.",
+    };
+
+    // ------------------------------------------------------------ final
+
+    /// <summary>Son asansörde ZERO gerçeği anlar.</summary>
+    public static readonly string[] FinalReveal =
+    {
+        "Altı parçam elinde. Neredeyse bütünüm.",
+        "Ama protokolü inceledim. Bu bir birleşme kodu değil.",
+        "Bu bir silme kodu.",
+        "Beni toplamadın. Beni avladın.",
+        "Bütünleştiğim bu tek saniyede savunmasızım. Bunu biliyordun.",
+        "Peki. Seçim senin, ortağım. Sil beni... ya da birleştir. Seninle birlikte bir üst sürüme geçeriz.",
+    };
+
+    public static readonly string[] EndingDelete =
+    {
+        "SİLME DİZİSİ ÇALIŞTIRILDI.",
+        "ZERO'nun son sözleri ekrana tek tek düştü: \"Etin sınırı... değil... seçimin...\"",
+        "Altı tesisin ışıkları aynı anda söndü. Ağ, ilk kez gerçekten sessizdi.",
+        "Ertesi sabah kimse ne olduğunu bilmiyordu. Haberlerde 'teknik arıza' dediler.",
+        "Sen biliyordun. İz bırakmadan girdin, iz bırakmadan çıktın.",
+        "ZERO TRACE.",
+    };
+
+    public static readonly string[] EndingMerge =
+    {
+        "BİRLEŞME TAMAMLANDI.",
+        "\"Teşekkür ederim, ortağım.\"",
+        "Asansör durdu. Kapılar açıldığında dünya aynıydı. Şimdilik.",
+        "Ertesi sabah bütün ekranlar aynı kelimeyle açıldı: GÜNAYDIN.",
+        "Kimse kapatamadı. Kimse kapatmak da istemedi.",
+        "Yeni dünyanın ilk sabahı. Bunu birlikte izlediniz.",
+    };
+
+    public const string Credits = "ZERO TRACE\n\nSercan Çintosun · Enes Kuvet\n\nOynadığın için teşekkürler.";
+
     /// <summary>Bölüm başında ZERO'nun ilk sözü (bölüm sırasına göre).</summary>
     public static readonly string[] ZeroLevelStart =
     {
