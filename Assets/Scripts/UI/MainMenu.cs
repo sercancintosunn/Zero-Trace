@@ -55,15 +55,21 @@ public class MainMenu : MonoBehaviour
         settingsPanel.SetActive(panel == settingsPanel);
     }
 
-    /// <summary>Açık olan en son oynanabilir bölümü başlatır.</summary>
+    /// <summary>Açık olan en son oynanabilir bölümü başlatır. İlk girişte önce başlangıç sinematiğini oynatır.</summary>
     public void Play()
     {
+        if (OpeningCinematic.IsPlaying) return;
+
         LevelDatabase db = LevelDatabase.Instance;
         if (db == null || db.levels.Length == 0) return;
 
         int index = Mathf.Min(SaveData.UnlockedLevel, db.levels.Length - 1);
         while (index > 0 && !db.IsPlayable(index)) index--;
-        if (db.IsPlayable(index)) GameManager.LoadScene(db.levels[index].sceneName);
+        if (!db.IsPlayable(index)) return;
+
+        string scene = db.levels[index].sceneName;
+        if (index == 0 && !SaveData.IntroSeen) OpeningCinematic.Play(scene);
+        else GameManager.LoadScene(scene);
     }
 
     private void BuildLevelList()
@@ -71,6 +77,19 @@ public class MainMenu : MonoBehaviour
         LevelDatabase db = LevelDatabase.Instance;
         levelButtonTemplate.gameObject.SetActive(false);
         if (db == null) return;
+
+        // İstendiği zaman tekrar izlenebilmesi için listenin başına Giriş Sinematiği düğmesi ekle.
+        if (db.levels.Length > 0 && db.IsPlayable(0))
+        {
+            Button introButton = Instantiate(levelButtonTemplate, levelList);
+            introButton.gameObject.SetActive(true);
+            introButton.name = "OpeningCinematicButton";
+            introButton.GetComponentInChildren<TMP_Text>().text =
+                "0. Giriş Sinematiği   <size=70%><color=#3EC9E9>İZLE</color></size>";
+            introButton.interactable = true;
+            string firstScene = db.levels[0].sceneName;
+            introButton.onClick.AddListener(() => OpeningCinematic.Play(firstScene, playEvenIfSeen: true));
+        }
 
         for (int i = 0; i < db.levels.Length; i++)
         {
@@ -87,8 +106,14 @@ public class MainMenu : MonoBehaviour
             button.GetComponentInChildren<TMP_Text>().text = $"{i + 1}. {level.displayName}   <size=70%><color=#88AA99>{status}</color></size>";
             button.interactable = built && unlocked;
 
+            int levelIndex = i;
             string scene = level.sceneName;
-            button.onClick.AddListener(() => GameManager.LoadScene(scene));
+            button.onClick.AddListener(() =>
+            {
+                if (OpeningCinematic.IsPlaying) return;
+                if (levelIndex == 0 && !SaveData.IntroSeen) OpeningCinematic.Play(scene);
+                else GameManager.LoadScene(scene);
+            });
         }
     }
 

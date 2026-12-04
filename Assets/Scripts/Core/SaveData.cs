@@ -7,6 +7,14 @@ public static class SaveData
     private const string BestTimePrefix = "zt.bestTime.";
     private const string VolumeKey = "zt.volume";
     private const string FullscreenKey = "zt.fullscreen";
+    private const string IntroSeenKey = "zt.introSeen";
+
+    /// <summary>Başlangıç sinematiği daha önce izlendi ya da geçildi mi?</summary>
+    public static bool IntroSeen
+    {
+        get => PlayerPrefs.GetInt(IntroSeenKey, 0) == 1;
+        set { PlayerPrefs.SetInt(IntroSeenKey, value ? 1 : 0); PlayerPrefs.Save(); }
+    }
 
     /// <summary>Oynanabilir en yüksek bölüm sırası (0 = ilk bölüm).</summary>
     public static int UnlockedLevel

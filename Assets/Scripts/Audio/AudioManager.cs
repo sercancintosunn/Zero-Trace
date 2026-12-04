@@ -54,6 +54,18 @@ public class AudioManager : MonoBehaviour
     private float tensionVol, chaseVol, baseVol;
     private readonly List<IDetector> detectors = new List<IDetector>();
 
+    private static bool cinematicAudioActive;
+    private static float cinematicMusicScale = 1f;
+    private static float cinematicTensionLevel;
+
+    /// <summary>Giriş sinematiği sırasında taban ve gerilim müzik katmanlarını sahneye göre harmanlar.</summary>
+    public static void SetCinematicAudio(bool active, float volumeScale, float tension)
+    {
+        cinematicAudioActive = active;
+        cinematicMusicScale = Mathf.Clamp01(volumeScale);
+        cinematicTensionLevel = Mathf.Clamp01(tension);
+    }
+
     /// <summary>0 sakin, 1 şüphe, 2 kovalama/alarm.</summary>
     public int Threat { get; private set; }
 
@@ -262,6 +274,20 @@ public class AudioManager : MonoBehaviour
     {
         if (alarmSrc.isPlaying && Time.unscaledTime > alarmUntil) alarmSrc.Stop();
 
+        float dt = Time.unscaledDeltaTime;
+        if (cinematicAudioActive)
+        {
+            float masterCin = musicVolume * cinematicMusicScale;
+            baseVol = Approach(baseVol, masterCin * baseLevel, dt);
+            tensionVol = Approach(tensionVol, masterCin * tensionLevel * cinematicTensionLevel, dt);
+            chaseVol = Approach(chaseVol, 0f, dt);
+            UpdateHeartbeat(false, dt);
+            musicBaseSrc.volume = baseVol;
+            musicTensionSrc.volume = tensionVol;
+            musicChaseSrc.volume = chaseVol;
+            return;
+        }
+
         Threat = ComputeThreat();
         GameManager game = GameManager.Instance;
         bool inLevel = game != null;
@@ -269,7 +295,6 @@ public class AudioManager : MonoBehaviour
         bool dimmed = inLevel && (game.State == GameManager.GameState.Paused || game.State == GameManager.GameState.Hacking || game.State == GameManager.GameState.Briefing);
 
         float master = ended ? 0f : musicVolume * (dimmed ? 0.55f : 1f) * (inLevel ? 1f : 0.7f);
-        float dt = Time.unscaledDeltaTime;
         float duck = DuckFactor();
         baseVol = Approach(baseVol, master * baseLevel * (Threat >= 2 ? 0.6f : 1f), dt); // kovalamada taban geri çekilir
         tensionVol = Approach(tensionVol, Threat >= 1 && !dimmed ? master * tensionLevel : 0f, dt);
@@ -323,5 +348,11 @@ public class AudioManager : MonoBehaviour
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => Instance = null;
+    private static void ResetStatics()
+    {
+        Instance = null;
+        cinematicAudioActive = false;
+        cinematicMusicScale = 1f;
+        cinematicTensionLevel = 0f;
+    }
 }
