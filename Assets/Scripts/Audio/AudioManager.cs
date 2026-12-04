@@ -265,7 +265,7 @@ public class AudioManager : MonoBehaviour
         Threat = ComputeThreat();
         GameManager game = GameManager.Instance;
         bool inLevel = game != null;
-        bool ended = inLevel && (game.State == GameManager.GameState.LevelComplete || game.State == GameManager.GameState.GameOver);
+        bool ended = inLevel && (game.State == GameManager.GameState.LevelComplete || game.State == GameManager.GameState.GameOver || game.State == GameManager.GameState.Ending);
         bool dimmed = inLevel && (game.State == GameManager.GameState.Paused || game.State == GameManager.GameState.Hacking || game.State == GameManager.GameState.Briefing);
 
         float master = ended ? 0f : musicVolume * (dimmed ? 0.55f : 1f) * (inLevel ? 1f : 0.7f);

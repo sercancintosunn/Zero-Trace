@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class GameManager : MonoBehaviour
 {
-    public enum GameState { Playing, Hacking, Paused, LevelComplete, GameOver, Briefing, Intro, Outro }
+    public enum GameState { Playing, Hacking, Paused, LevelComplete, GameOver, Briefing, Intro, Outro, Ending }
 
     public const string MainMenuScene = "MainMenu";
 
@@ -20,6 +20,9 @@ public class GameManager : MonoBehaviour
     public GameState State { get; private set; } = GameState.Playing;
     public bool IsPlaying => State == GameState.Playing;
     public bool IsCutscene => State == GameState.Intro || State == GameState.Outro;
+
+    /// <summary>Veritabanındaki son bölüm mü (final seçimi burada yapılır).</summary>
+    public bool IsFinalLevel => LevelDatabase.Instance != null && LevelIndex >= 0 && LevelIndex == LevelDatabase.Instance.levels.Length - 1;
     public bool DataCopied { get; private set; }
     public float LevelTime { get; private set; }
     public int Lives { get; private set; }
@@ -184,6 +187,13 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log($"BÖLÜM TAMAMLANDI. Süre: {LevelTime:F1} sn");
         SaveData.MarkCompleted(LevelIndex, LevelTime);
+        // Son bölüm: normal bölüm sonu yerine final seçimi (ZERO'yu sil ya da birleştir).
+        if (IsFinalLevel)
+        {
+            SetState(GameState.Ending);
+            EndingScreen.Show();
+            return;
+        }
         SetState(GameState.LevelComplete);
     }
 
