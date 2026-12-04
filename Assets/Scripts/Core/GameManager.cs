@@ -97,6 +97,13 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
 
+        // Güvence: bölümde kontrol noktası yöneticisi yoksa yakalanınca oyuncu yerinde kalır. Kendimiz kuralım.
+        if (FindFirstObjectByType<CheckpointManager>(FindObjectsInactive.Include) == null)
+        {
+            Debug.LogWarning("GameManager: sahnede CheckpointManager yoktu, otomatik eklendi.", this);
+            new GameObject("Checkpoint Manager").AddComponent<CheckpointManager>();
+        }
+
         string scene = SceneManager.GetActiveScene().name;
         LevelDatabase.Level data = LevelData;
         if (data != null && !string.IsNullOrEmpty(data.briefing) && lastBriefedScene != scene)
