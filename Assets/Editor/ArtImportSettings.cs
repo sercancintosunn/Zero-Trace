@@ -108,8 +108,24 @@ public class ArtImportSettings : AssetPostprocessor
 
     private static float Cbrt(float x) => Mathf.Sign(x) * Mathf.Pow(Mathf.Abs(x), 1f / 3f);
 
+    private static bool IsCinematicArt(string path) =>
+        path.StartsWith("Assets/Resources/Cinematic/") &&
+        (path.EndsWith(".jpg") || path.EndsWith(".jpeg") || path.EndsWith(".png"));
+
     private void OnPreprocessTexture()
     {
+        if (IsCinematicArt(assetPath))
+        {
+            var cinImporter = (TextureImporter)assetImporter;
+            cinImporter.textureType = TextureImporterType.Default;
+            cinImporter.npotScale = TextureImporterNPOTScale.None;
+            cinImporter.mipmapEnabled = false;
+            cinImporter.wrapMode = TextureWrapMode.Clamp;
+            cinImporter.filterMode = FilterMode.Bilinear;
+            cinImporter.maxTextureSize = 2048;
+            return;
+        }
+
         if (!IsArtPng(assetPath)) return;
 
         var importer = (TextureImporter)assetImporter;
