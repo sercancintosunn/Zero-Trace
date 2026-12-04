@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class GameManager : MonoBehaviour
 {
-    public enum GameState { Playing, Hacking, Paused, LevelComplete, GameOver, Briefing, Intro, Outro, Ending }
+    public enum GameState { Playing, Hacking, Paused, LevelComplete, GameOver, Briefing, Intro, Outro, Ending, Respawning }
 
     public const string MainMenuScene = "MainMenu";
 
@@ -106,6 +106,9 @@ public class GameManager : MonoBehaviour
             Debug.LogWarning("GameManager: sahnede CheckpointManager yoktu, otomatik eklendi.", this);
             new GameObject("Checkpoint Manager").AddComponent<CheckpointManager>();
         }
+
+        // Kontrol eğitimi ipuçları: her ipucu oyuncunun ilk karşılaştığı yerde bir kez gösterilir.
+        if (FindAnyObjectByType<TutorialHints>() == null) new GameObject("Tutorial Hints").AddComponent<TutorialHints>();
 
         string scene = SceneManager.GetActiveScene().name;
         LevelDatabase.Level data = LevelData;
@@ -209,7 +212,16 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        ScreenMessage.Show($"TESPİT EDİLDİN! Kontrol noktasına dönülüyor. Kalan hak: {Lives}", new Color(1f, 0.3f, 0.3f));
+        // 3 saniyelik ölüm ekranı: zaman durur, süre dolunca kontrol noktasında doğulur.
+        SetState(GameState.Respawning);
+        DeathScreen.Show(Lives, maxLives, FinishRespawn);
+    }
+
+    private void FinishRespawn()
+    {
+        if (State != GameState.Respawning) return;
+        if (CheckpointManager.Instance != null) CheckpointManager.Instance.RespawnPlayer();
+        SetState(GameState.Playing);
     }
 
     public void RestartLevel() => LoadScene(SceneManager.GetActiveScene().name);

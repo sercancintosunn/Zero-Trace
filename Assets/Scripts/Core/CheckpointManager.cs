@@ -55,9 +55,15 @@ public class CheckpointManager : MonoBehaviour
 
     private void Respawn()
     {
-        // Sahnede GameManager varsa mesajı o gösterir (kalan hakla birlikte).
-        if (GameManager.Instance == null)
-            ScreenMessage.Show("TESPİT EDİLDİN! Son kontrol noktasına dönülüyor.", new Color(1f, 0.3f, 0.3f));
+        // Sahnede GameManager varsa önce 3 saniyelik ölüm ekranı gösterilir; doğuşu o bitince GameManager ister.
+        if (GameManager.Instance != null) return;
+        ScreenMessage.Show("TESPİT EDİLDİN! Son kontrol noktasına dönülüyor.", new Color(1f, 0.3f, 0.3f));
+        RespawnPlayer();
+    }
+
+    /// <summary>Oyuncuyu son kontrol noktasına taşır ve kısa doğuş koruması verir.</summary>
+    public void RespawnPlayer()
+    {
         playerBody.transform.position = respawnPoint;
         playerBody.position = respawnPoint;
         playerBody.linearVelocity = Vector2.zero;
