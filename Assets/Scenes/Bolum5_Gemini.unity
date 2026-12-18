@@ -15394,7 +15394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReadableNote
   title: Resepsiyon notu
-  body: "Gemini Bulut Kompleksi'ne ho\u015F geldiniz.\nL\xFCtfen bulutun i\xE7inde kaybolmay\u0131n. Kaybolursan\u0131z ZERO sizi bulur.\nBu bir tehdit de\u011Fil. Hizmet."
+  body: "Nebula Bulut Kompleksi'ne ho\u015F geldiniz.\nL\xFCtfen bulutun i\xE7inde kaybolmay\u0131n. Kaybolursan\u0131z ZERO sizi bulur.\nBu bir tehdit de\u011Fil. Hizmet."
   closeDistance: 2.6
 --- !u!61 &1828590851
 BoxCollider2D:

@@ -8693,7 +8693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReadableNote
   title: "G\xFCvenlik politikas\u0131"
-  body: "Cursor A\u011F\u0131 G\xFCvenlik Politikas\u0131, Madde 14:\n\nHareket sens\xF6rlerinin \xF6n\xFCnde dans etmek kesinlikle yasakt\u0131r.\n(Bkz. Y\u0131lba\u015F\u0131 Partisi Olay\u0131)"
+  body: "Oxygen A\u011F\u0131 G\xFCvenlik Politikas\u0131, Madde 14:\n\nHareket sens\xF6rlerinin \xF6n\xFCnde dans etmek kesinlikle yasakt\u0131r.\n(Bkz. Y\u0131lba\u015F\u0131 Partisi Olay\u0131)"
   closeDistance: 2.6
 --- !u!1001 &942107326
 PrefabInstance:

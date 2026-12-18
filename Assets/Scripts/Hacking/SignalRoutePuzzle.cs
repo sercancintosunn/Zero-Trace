@@ -22,7 +22,7 @@ public class SignalRoutePuzzle : HackingPuzzle
 
     // Yön bitleri: 1 yukarı, 2 sağ, 4 aşağı, 8 sol (ızgarada y aşağı doğru artar).
     private static readonly Vector2Int[] Dir = { new Vector2Int(0, -1), new Vector2Int(1, 0), new Vector2Int(0, 1), new Vector2Int(-1, 0) };
-    private static readonly string[] NodeNames = { "CLINE", "CURSOR", "CODEX", "CLAUDE", "GEMINI", "GPT" };
+    private static readonly string[] NodeNames = { "OMNI", "OXYGEN", "KRIPTON", "AEGIS", "NEBULA", "SENTRA" };
     private static readonly int[] NodePathIndex = { 4, 9, 14, 19, 24, 29 };
 
     // Çözüm yolu: (0,2) hücresine soldan girer, (5,3) hücresinden sağa çıkar. 35 hücre.

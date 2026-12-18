@@ -12,7 +12,7 @@ using UnityEngine.UI;
 public class TangramPuzzle : HackingPuzzle
 {
     public override PuzzleType Kind => PuzzleType.Tangram;
-    public override string Title => "Bölüm 5: GEMINI";
+    public override string Title => "Bölüm 5: NEBULA";
     public override string Instructions => "";
     public override bool UsesCustomLayout => true;
 
@@ -578,7 +578,7 @@ public class TangramPuzzle : HackingPuzzle
         layout.childForceExpandWidth = true;
         layout.childForceExpandHeight = false;
 
-        titleLabel = CreateTmp(topGo.transform, "Title", "Bölüm 5: GEMINI", 26f, 36f, FontStyles.Bold, new Color(0.78f, 0.86f, 1f));
+        titleLabel = CreateTmp(topGo.transform, "Title", "Bölüm 5: NEBULA", 26f, 36f, FontStyles.Bold, new Color(0.78f, 0.86f, 1f));
         var titleLe = titleLabel.gameObject.AddComponent<LayoutElement>();
         titleLe.minHeight = 42f;
         titleLe.preferredHeight = 44f;

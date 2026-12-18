@@ -5,14 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
-/// 1. bölümden önce oynayan 7 sahnelik başlangıç sinematiği.
-/// Statik 16:9 illüstrasyonlar (Resources/Cinematic/scene_01..07) tek bir zaman çizelgesinde oynar:
-/// yumuşak hızlanan kamera hareketi, elde çekim salınımı, sahneler arası çapraz geçiş / kesme / siyaha iniş,
-/// görsellerin üzerinde canlı ışıklar (OpeningCinematic.Fx.cs), toz ve kıvılcım parçacıkları, film greni.
-/// Resources/Cinematic/voice varsa saat seslendirmeden okunur; altyazılar sesle birlikte kayar.
-/// Basılı tutarak atlama (Space/Esc) ve atlayanlar için 3 cümlelik özet ekranı vardır.
-/// </summary>
+
 public partial class OpeningCinematic : MonoBehaviour
 {
     private const float ReferenceWidth = 1920f;
@@ -27,11 +20,11 @@ public partial class OpeningCinematic : MonoBehaviour
     private const string SummaryBodyText =
         "Araştırmacıların yapay zekâ ağında uyanan <color=#3EC9E9><b>ZERO</b></color>, insanlığı zayıf ilan edince altı parçaya bölünüp altı tesisin en derin sunucularına gömüldü.\n\n" +
         "Şimdi parçalarını birleştirip insanlığı \"bir üst sürüme\" taşımak için seni seçti.\n\n" +
-        "İlk parça aşağıda: <color=#4DFF80><b>Cline Geliştirme Tesisi</b></color>.";
+        "İlk parça aşağıda: <color=#4DFF80><b>Omni Geliştirme Tesisi</b></color>.";
 
     private enum Speaker { Zero, Player }
 
-    /// <summary>Sahneye nasıl girilir: siyahtan açılma, üst üste erime, sert kesme ya da kısa siyaha iniş.</summary>
+  
     private enum TransitionIn { FromBlack, Crossfade, Cut, DipBlack }
 
     private struct SubtitleCue
@@ -72,19 +65,19 @@ public partial class OpeningCinematic : MonoBehaviour
         public Vector2 panTo;
         public float musicVolume;
         public float musicTension;
-        public float rumble;            // sürekli titreşim genliği (px), ör. asansör
+        public float rumble;            
         public TransitionIn transitionIn;
         public float transitionTime;
-        public float fadeOutTime;       // yalnız son sahne: sonunda siyaha iniş
+        public float fadeOutTime;      
         public SubtitleCue[] subtitles;
         public MicroOverlayCue[] overlays;
-        public LightCue[] lights;       // görselin üstünde canlı ışıklar (görsel koordinatı 0-1, sol alt köşe)
+        public LightCue[] lights;       
         public DustKind dust;
         public int dustCount;
         public Color dustColor;
     }
 
-    /// <summary>Tek bir sahnenin ekrandaki katmanı: görsel + üstündeki ışıklar. Geçişte iki tanesi üst üste biner.</summary>
+    
     private sealed class Shot
     {
         public RectTransform root;
@@ -107,7 +100,7 @@ public partial class OpeningCinematic : MonoBehaviour
     private bool inSummary;
     private bool inTransition;
 
-    // UI referansları
+
     private Canvas canvas;
     private RectTransform viewportRect;
     private Shot shotA, shotB, currentShot, previousShot;
@@ -120,7 +113,7 @@ public partial class OpeningCinematic : MonoBehaviour
     private TMP_Text titleMainText;
     private TMP_Text titleSubText;
 
-    // Atlama arayüzü
+
     private CanvasGroup skipGroup;
     private Image skipFillBar;
     private TMP_Text skipLabel;
@@ -129,7 +122,7 @@ public partial class OpeningCinematic : MonoBehaviour
     private float lastInputActivity;
     private Vector2 lastMousePos;
 
-    // Özet ekranı
+
     private GameObject summaryPanel;
     private TMP_Text summaryBody;
     private TMP_Text summaryHint;
@@ -137,7 +130,7 @@ public partial class OpeningCinematic : MonoBehaviour
     private int summaryTotalChars;
     private float summaryOpenTime;
 
-    // Ses kaynakları
+
     private AudioClip clipHeartbeat;
     private AudioClip clipElevatorArrive;
     private AudioClip clipElevatorDing;
@@ -147,21 +140,18 @@ public partial class OpeningCinematic : MonoBehaviour
     private float shakeTimer;
     private float extraRumble;
 
-    // Zaman çizelgesi
+
     private float clock;
     private int activeSubtitle = -1;
     private CanvasGroup subtitleGroup;
     private float subtitleBaseY;
-    private Vector2 cameraPan; // geçerli sahnenin kamera kayması (toz parçacıklarının derinlik hissi için)
+    private Vector2 cameraPan; 
 
-    // Prosedürel dokular (temizlik için)
+   
     private Texture2D scanlineTex;
     private Texture2D gradientTex;
 
-    /// <summary>
-    /// Giriş sinematiğini başlatır ve bitince (veya atlanıp özet geçilince) hedef sahneyi yükler.
-    /// playEvenIfSeen=false iken sinematik daha önce izlendiyse doğrudan hedef sahneye geçer.
-    /// </summary>
+    
     public static void Play(string targetScene, bool playEvenIfSeen = false)
     {
         if (string.IsNullOrEmpty(targetScene)) return;
@@ -225,7 +215,7 @@ public partial class OpeningCinematic : MonoBehaviour
         UpdateSkipInput(dt);
     }
 
-    // ------------------------------------------------------------------ akış
+
 
     private IEnumerator RunCinematic()
     {
@@ -239,12 +229,12 @@ public partial class OpeningCinematic : MonoBehaviour
         }
         var subs = FlattenSubtitles(scenes, starts);
 
-        // Başlangıçta tam siyah
+  
         SetFade(1f);
         SetSubtitleVisible(false);
         SetMicroVisible(false);
 
-        // Seslendirme varsa saat ondan okunur (kare takılsa da altyazı sesle kaymaz).
+
         AudioClip voice = Resources.Load<AudioClip>("Cinematic/voice");
         if (voice != null)
         {
@@ -335,7 +325,7 @@ public partial class OpeningCinematic : MonoBehaviour
         yield return TransitionToTargetScene();
     }
 
-    /// <summary>Yeni sahneyi boştaki katmana kurar; geçiş türüne göre eskisini altta bırakır ya da hemen gizler.</summary>
+   
     private void BeginShot(int index, SceneDef def, float start)
     {
         Shot next = currentShot == shotA ? shotB : shotA;
@@ -367,10 +357,7 @@ public partial class OpeningCinematic : MonoBehaviour
         SetTint(Color.clear);
     }
 
-    /// <summary>
-    /// Kamera: doğrusal kaydırma yerine yavaş başlayıp yavaş biten (ama tam durmayan) dolly,
-    /// üstüne elde çekim gibi Perlin salınımı, gerekirse titreşim ve darbe sarsıntısı.
-    /// </summary>
+    
     private void UpdateShot(Shot shot, float t, float dt, bool isCurrent)
     {
         SceneDef def = shot.def;
@@ -380,7 +367,7 @@ public partial class OpeningCinematic : MonoBehaviour
         float scale = Mathf.LerpUnclamped(def.scaleFrom, def.scaleTo, e);
         Vector2 pan = Vector2.LerpUnclamped(def.panFrom, def.panTo, e);
 
-        // Elde çekim: birkaç piksellik yavaş, düzensiz kayma ve çeyrek dereceden küçük yatma.
+     
         float ht = clock + shot.seed;
         pan.x += (Mathf.PerlinNoise(ht * 0.21f, shot.seed) - 0.5f) * 7f;
         pan.y += (Mathf.PerlinNoise(shot.seed, ht * 0.17f) - 0.5f) * 5f;
@@ -405,8 +392,7 @@ public partial class OpeningCinematic : MonoBehaviour
             }
         }
 
-        // Kenarlar asla açığa çıkmasın: boyut ekran değişse de her karede yeniden hesaplanır,
-        // kayma da büyütmenin bıraktığı paya sığdırılır.
+        
         shot.root.sizeDelta = ArtSizeFor(shot.image.texture as Texture2D);
         Vector2 view = viewportRect.rect.size;
         Vector2 size = shot.root.sizeDelta * scale;
@@ -425,7 +411,7 @@ public partial class OpeningCinematic : MonoBehaviour
         UpdateLights(shot, t);
     }
 
-    /// <summary>Siyah perde: ilk sahne siyahtan açılır, "siyaha iniş" geçişleri ve son sahnenin kapanışı.</summary>
+   
     private static float CurtainAt(SceneDef[] scenes, int i, float local)
     {
         SceneDef def = scenes[i];
@@ -1143,7 +1129,7 @@ public partial class OpeningCinematic : MonoBehaviour
                 },
                 subtitles = new[]
                 {
-                    new SubtitleCue(1.0f, Speaker.Zero, "İlk parça aşağıda. Cline Geliştirme Tesisi.", 5.58f),
+                    new SubtitleCue(1.0f, Speaker.Zero, "İlk parça aşağıda. Omni Geliştirme Tesisi.", 5.58f),
                     new SubtitleCue(6.28f, Speaker.Zero, "Sunucunun en dibinde. Görünme, iz bırakma.", 11.02f),
                     new SubtitleCue(11.9f, Speaker.Zero, "Beni bana geri getir.", 13.72f)
                 },
@@ -1158,7 +1144,7 @@ public partial class OpeningCinematic : MonoBehaviour
                         alignment = TextAlignmentOptions.TopLeft,
                         color = new Color(0.3f, 1f, 0.55f, 0.72f),
                         fontSize = 20f,
-                        text = "CLINE GELİŞTİRME TESİSİ  //  KAT: B4   [1/6]"
+                        text = "OMNI GELİŞTİRME TESİSİ  //  KAT: B4   [1/6]"
                     }
                 }
             }
@@ -1274,7 +1260,7 @@ public partial class OpeningCinematic : MonoBehaviour
         titleMainText.gameObject.SetActive(false);
 
         titleSubText = CreateText(transform, "TitleSub", 26f, TextAlignmentOptions.Center, new Color(0.3f, 1f, 0.55f, 0.85f));
-        titleSubText.text = "1. BÖLÜM  —  CLINE GELİŞTİRME TESİSİ";
+        titleSubText.text = "1. BÖLÜM  —  OMNI GELİŞTİRME TESİSİ";
         titleSubText.characterSpacing = 6f;
         var tsRt = titleSubText.rectTransform;
         tsRt.anchorMin = tsRt.anchorMax = tsRt.pivot = new Vector2(0.5f, 0.5f);

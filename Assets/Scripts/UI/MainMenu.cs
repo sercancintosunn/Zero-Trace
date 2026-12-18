@@ -36,6 +36,9 @@ public class MainMenu : MonoBehaviour
         levelSelectButton.onClick.AddListener(() => Show(levelSelectPanel));
         settingsButton.onClick.AddListener(() => Show(settingsPanel));
         quitButton.onClick.AddListener(Quit);
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (quitButton != null) quitButton.gameObject.SetActive(false);
+#endif
         levelBackButton.onClick.AddListener(() => Show(mainPanel));
         settingsBackButton.onClick.AddListener(() => Show(mainPanel));
 

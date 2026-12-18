@@ -1,11 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Izgara tabanlı A* yol bulucu. Dünyayı 0,5 birimlik karelere böler; bir karenin
-/// geçilebilir olup olmadığını fizik sorgusuyla anlar (duvarlar ve kapalı kapılar engeldir,
-/// karakterler engel değildir). Kapı açılınca yol kendiliğinden açılır, ayrıca harita gerekmez.
-/// </summary>
+
 public static class GridPathfinder
 {
     public const float CellSize = 0.5f;
@@ -21,13 +17,12 @@ public static class GridPathfinder
         new Vector2Int(1, 1), new Vector2Int(1, -1), new Vector2Int(-1, 1), new Vector2Int(-1, -1)
     };
 
-    // Tek bir arama sırasında yeniden kullanılan koleksiyonlar (her aramada çöp üretmemek için).
-    private static readonly Dictionary<Vector2Int, bool> walkableCache = new Dictionary<Vector2Int, bool>();
+   private static readonly Dictionary<Vector2Int, bool> walkableCache = new Dictionary<Vector2Int, bool>();
     private static readonly Dictionary<Vector2Int, Vector2Int> cameFrom = new Dictionary<Vector2Int, Vector2Int>();
     private static readonly Dictionary<Vector2Int, float> costSoFar = new Dictionary<Vector2Int, float>();
     private static readonly MinHeap open = new MinHeap();
 
-    /// <summary>start'tan goal'a yol bulur. Bulursa path dünyadaki ara noktalarla dolar ve true döner.</summary>
+
     public static bool FindPath(Vector2 start, Vector2 goal, float agentRadius, List<Vector2> path)
     {
         path.Clear();
@@ -63,7 +58,7 @@ public static class GridPathfinder
                 if (!IsWalkable(next, agentRadius)) continue;
 
                 bool diagonal = offset.x != 0 && offset.y != 0;
-                // Köşeden çapraz geçme: iki yan kare de boş olmalı.
+              
                 if (diagonal && (!IsWalkable(new Vector2Int(current.x + offset.x, current.y), agentRadius) ||
                                  !IsWalkable(new Vector2Int(current.x, current.y + offset.y), agentRadius)))
                 {
@@ -83,7 +78,6 @@ public static class GridPathfinder
 
     private static readonly List<Vector2> lengthPath = new List<Vector2>();
 
-    /// <summary>Duvarları dolaşarak ölçülen yol uzunluğu; yol yoksa float.PositiveInfinity.</summary>
     public static float PathLength(Vector2 start, Vector2 goal, float agentRadius)
     {
         if (!FindPath(start, goal, agentRadius, lengthPath)) return float.PositiveInfinity;
@@ -98,7 +92,7 @@ public static class GridPathfinder
         return length;
     }
 
-    /// <summary>İki nokta arasında, verilen yarıçaptaki bir ajan için duvar yoksa true.</summary>
+
     public static bool HasClearPath(Vector2 from, Vector2 to, float agentRadius)
     {
         Vector2 delta = to - from;
@@ -140,7 +134,7 @@ public static class GridPathfinder
         return walkable;
     }
 
-    // Duvar, kapı gibi hareket etmeyen collider'lar engeldir; oyuncu ve muhafızlar değildir.
+
     private static bool IsObstacle(Collider2D collider)
     {
         Rigidbody2D body = collider.attachedRigidbody;
@@ -185,12 +179,12 @@ public static class GridPathfinder
         }
         path.Reverse();
 
-        // Son noktayı karenin ortası yerine hedefin tam konumu yap.
+       
         if (path.Count > 0) path[path.Count - 1] = exactGoal;
         else path.Add(exactGoal);
     }
 
-    /// <summary>A* için küçük ikili yığın (en düşük öncelikli kareyi hızlıca verir).</summary>
+   
     private sealed class MinHeap
     {
         private readonly List<(Vector2Int cell, float priority)> items = new List<(Vector2Int, float)>();

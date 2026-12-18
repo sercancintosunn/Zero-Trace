@@ -13,7 +13,7 @@ using UnityEngine.UI;
 public class GeminiNodeLinkPuzzle : NodeLinkPuzzle
 {
     public override PuzzleType Kind => PuzzleType.GeminiNodeLink;
-    public override string Title => "TERMİNAL // GEMINI İKİZ MATRİSİ";
+    public override string Title => "TERMİNAL // NEBULA İKİZ MATRİSİ";
     public override string Instructions =>
         "Aynı renkteki ikiz düğümleri bağla ve TÜM kareleri doldur (boş kare kalmasın).\n" +
         "Hatlar kesişemez. Sıfırla: [R]  ·  Çık: [ESC]";
@@ -31,7 +31,7 @@ public class GeminiNodeLinkPuzzle : NodeLinkPuzzle
     [Tooltip("Aktifse tüm ikizler bağlansa bile ızgaradaki bütün kareler dolmadan çözüm tamamlanmaz.")]
     [SerializeField] private bool requireFullGrid = true;
 
-    [SerializeField] private string themeBadge = "GEMINI // ÇİFT PROTOKOLÜ";
+    [SerializeField] private string themeBadge = "NEBULA // ÇİFT PROTOKOLÜ";
 
     private string activeConfig;
     private bool uiInitialized;

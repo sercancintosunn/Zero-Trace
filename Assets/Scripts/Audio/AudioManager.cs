@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -53,6 +54,9 @@ public class AudioManager : MonoBehaviour
     private int nextVoice;
     private float tensionVol, chaseVol, baseVol;
     private readonly List<IDetector> detectors = new List<IDetector>();
+#if UNITY_WEBGL && !UNITY_EDITOR
+    private bool webAudioUnlocked;
+#endif
 
     private static bool cinematicAudioActive;
     private static float cinematicMusicScale = 1f;
@@ -93,9 +97,10 @@ public class AudioManager : MonoBehaviour
         // Kalp atışı Resources/Audio/heartbeat.wav'dan gelir (Tools/audio/zt_audio.py üretir).
         heartbeatSrc.clip = Resources.Load<AudioClip>("Audio/heartbeat");
         heartbeatSrc.volume = 0f;
+#if !UNITY_WEBGL || UNITY_EDITOR
         if (heartbeatSrc.clip != null) heartbeatSrc.Play();
-
         StartMusic();
+#endif
         OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
     }
 
@@ -233,10 +238,20 @@ public class AudioManager : MonoBehaviour
             GameManager.Instance.StateChanged += OnStateChanged;
         }
         RefreshDetectors();
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (webAudioUnlocked && !musicBaseSrc.isPlaying) StartMusic();
+#else
         if (!musicBaseSrc.isPlaying) StartMusic();
+#endif
     }
 
-    private void ClickSound() => Play(SfxId.UiClick, 0.7f);
+    private void ClickSound()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        UnlockWebAudio();
+#endif
+        Play(SfxId.UiClick, 0.7f);
+    }
 
     private void OnStateChanged(GameManager.GameState state)
     {
@@ -256,11 +271,37 @@ public class AudioManager : MonoBehaviour
     private void StartMusic()
     {
         if (bank == null || bank.musicBase == null) return;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        PlayWebLayer(musicBaseSrc, bank.musicBase);
+        PlayWebLayer(musicTensionSrc, bank.musicTension);
+        PlayWebLayer(musicChaseSrc, bank.musicChase);
+#else
         double start = AudioSettings.dspTime + 0.1;
         Schedule(musicBaseSrc, bank.musicBase, start);
         Schedule(musicTensionSrc, bank.musicTension, start);
         Schedule(musicChaseSrc, bank.musicChase, start);
+#endif
     }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    private static void PlayWebLayer(AudioSource src, AudioClip clip)
+    {
+        if (clip == null) return;
+        src.Stop();
+        src.clip = clip;
+        src.volume = 0f;
+        src.Play();
+    }
+
+    private void UnlockWebAudio()
+    {
+        if (webAudioUnlocked) return;
+        webAudioUnlocked = true;
+        if (heartbeatSrc != null && heartbeatSrc.clip != null && !heartbeatSrc.isPlaying)
+            heartbeatSrc.Play();
+        StartMusic();
+    }
+#endif
 
     private static void Schedule(AudioSource src, AudioClip clip, double start)
     {
@@ -272,6 +313,16 @@ public class AudioManager : MonoBehaviour
 
     private void Update()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (!webAudioUnlocked)
+        {
+            bool interacted =
+                (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) ||
+                (Mouse.current != null && (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)) ||
+                (Pointer.current != null && Pointer.current.press.wasPressedThisFrame);
+            if (interacted) UnlockWebAudio();
+        }
+#endif
         if (alarmSrc.isPlaying && Time.unscaledTime > alarmUntil) alarmSrc.Stop();
 
         float dt = Time.unscaledDeltaTime;

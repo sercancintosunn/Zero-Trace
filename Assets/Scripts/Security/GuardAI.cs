@@ -2,11 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Muhafız: devriye → şüphelenme → kovalama → arama → devriyeye dönüş.
-/// Ses duyunca ya da kamera alarmında o noktaya gidip bakar (Investigate).
-/// Görmek için VisionSensor, yürümek için GridPathfinder kullanır.
-/// </summary>
+
 [RequireComponent(typeof(Rigidbody2D), typeof(VisionSensor))]
 public class GuardAI : MonoBehaviour, IDetector
 {
@@ -90,7 +86,7 @@ public class GuardAI : MonoBehaviour, IDetector
     public bool IsAlerted => CurrentState == State.Chase;
     public bool IsSearching => CurrentState == State.Search || CurrentState == State.Investigate;
 
-    /// <summary>Durum değişince tetiklenir (ileride müzik ve HUD dinleyecek).</summary>
+    
     public event Action<State> StateChanged;
 
     private void Awake()
@@ -125,7 +121,7 @@ public class GuardAI : MonoBehaviour, IDetector
         playerHiding = player.GetComponent<PlayerHiding>();
     }
 
-    /// <summary>Sahnedeki etkin muhafızlar (ekran uyarısı gibi genel sistemler için).</summary>
+  
     public static readonly List<GuardAI> Active = new List<GuardAI>();
 
     private void OnEnable()
@@ -162,10 +158,6 @@ public class GuardAI : MonoBehaviour, IDetector
         }
     }
 
-    /// <summary>
-    /// Oyuncuyu görüyor mu? Dolaptaki oyuncu görünmez; ama muhafız onu dolaba girerken
-    /// görüyorduysa nerede olduğunu bilir ve takibi bırakmaz.
-    /// </summary>
     private bool UpdateSight()
     {
         bool hidden = playerHiding != null && playerHiding.IsHidden;
@@ -186,7 +178,6 @@ public class GuardAI : MonoBehaviour, IDetector
         return sees;
     }
 
-    // ---------- Ses ve alarm ----------
 
     private void OnNoise(Vector2 position, float radius)
     {
@@ -196,8 +187,7 @@ public class GuardAI : MonoBehaviour, IDetector
         float distance = Vector2.Distance(body.position, position);
         if (distance > hearing) return;
 
-        // Arada duvar varsa: ses açık kapı ve geçitlerden dolaşarak gelebiliyorsa duyulur;
-        // yoksa duvarın içinden sadece kısıtlı mesafede (wallMuffle) duyulur.
+       
         if (!GridPathfinder.HasClearPath(body.position, position, 0.05f))
         {
             bool throughWall = distance <= hearing * wallMuffle;
@@ -227,11 +217,7 @@ public class GuardAI : MonoBehaviour, IDetector
 
     private static readonly float[] OvershootAngles = { 0f, 25f, -25f, 50f, -50f, 75f, -75f };
 
-    /// <summary>
-    /// Sesin geldiği noktanın, muhafızdan bakınca ötesindeki bir hedef. Önce tam ötesine bakar;
-    /// orada duvar varsa yanlara açılarak denenen yönlerden en uzağa gidilebileni seçer.
-    /// Böylece muhafız bir duvara takılmadan odadan iyice uzaklaşır.
-    /// </summary>
+    
     private Vector2 OvershootTarget(Vector2 noisePosition)
     {
         Vector2 direction = noisePosition - body.position;
@@ -274,7 +260,7 @@ public class GuardAI : MonoBehaviour, IDetector
         }
     }
 
-    // ---------- Durumlar ----------
+   
 
     private void UpdatePatrol(bool seesPlayer)
     {
@@ -299,7 +285,7 @@ public class GuardAI : MonoBehaviour, IDetector
             float elapsed = waitAtPoint - stateTimer;
             float sweep = waitAtPoint * 0.75f;
             if (lookAround && elapsed < sweep)
-                // Etrafına bak: geldiği yönden iki yana yumuşakça döner.
+              
                 sensor.FacingAngle = arrivalFacing + Mathf.Sin(elapsed / sweep * Mathf.PI * 2f) * lookAroundAngle;
             else
                 TurnTowards(AngleTo(patrolPositions[patrolIndex]));
@@ -404,7 +390,6 @@ public class GuardAI : MonoBehaviour, IDetector
         }
     }
 
-    // ---------- Yardımcılar ----------
 
     private float CurrentDetectionTime()
     {
@@ -418,7 +403,7 @@ public class GuardAI : MonoBehaviour, IDetector
         Detection = Mathf.Clamp01(Detection - Time.fixedDeltaTime / detectionDecayTime);
     }
 
-    /// <summary>Hedefe yol bularak yürür. Vardıysa (ya da tamamen sıkıştıysa) true döner.</summary>
+   
     private bool MoveTo(Vector2 goal, float speed)
     {
         Vector2 position = body.position;
@@ -434,10 +419,9 @@ public class GuardAI : MonoBehaviour, IDetector
             Repath(position, goal);
         }
 
-        // Yol bulunamazsa düz yürü (duvar varsa sıkışma sayacı devreye girer).
+        /
         Vector2 waypoint = path.Count > 0 ? path[pathIndex] : goal;
 
-        // Bir sonraki ara nokta doğrudan görünüyorsa zikzak yapmadan ona geç.
         while (pathIndex + 1 < path.Count &&
                GridPathfinder.HasClearPath(position, path[pathIndex + 1], agentRadius * 0.9f))
         {

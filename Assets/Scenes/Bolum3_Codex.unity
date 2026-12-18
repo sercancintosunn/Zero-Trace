@@ -16452,7 +16452,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReadableNote
   title: Resepsiyon defteri
-  body: "Ziyaret\xE7i: Codex denet\xE7isi.\n\"Bu kodu kim yazd\u0131?\" diye sordu.\nH\xE2l\xE2 cevap bekliyor. Biz de."
+  body: "Ziyaret\xE7i: Kripton denet\xE7isi.\n\"Bu kodu kim yazd\u0131?\" diye sordu.\nH\xE2l\xE2 cevap bekliyor. Biz de."
   closeDistance: 2.6
 --- !u!61 &1918527409
 BoxCollider2D:

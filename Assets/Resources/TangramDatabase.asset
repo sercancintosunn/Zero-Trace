@@ -24,7 +24,7 @@ MonoBehaviour:
     hintDuration: 3
     allowFlip: 1
   shapes:
-  - shapeName: "GEMINI // \u0130kiz \xC7ekirdek"
+  - shapeName: "NEBULA // \u0130kiz \xC7ekirdek"
     pieces:
     - kind: 0
       position: {x: 0, y: -1}
@@ -54,7 +54,7 @@ MonoBehaviour:
       position: {x: -0.5, y: 1.5}
       rotation: 0
       flipped: 1
-  - shapeName: "GEMINI // \u0130kiz Kule"
+  - shapeName: "NEBULA // \u0130kiz Kule"
     pieces:
     - kind: 0
       position: {x: 0, y: -1}

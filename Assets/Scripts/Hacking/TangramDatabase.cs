@@ -42,7 +42,7 @@ public class TangramDatabase : ScriptableObject
     [Serializable]
     public class TangramShapeDefinition
     {
-        public string shapeName = "GEMINI // İkiz Çekirdek";
+        public string shapeName = "NEBULA // İkiz Çekirdek";
         [Tooltip("Hedef şekli oluşturan parça yerleşimleri (silüet bu parçaların birleşimidir).")]
         public List<PiecePlacement> pieces = new List<PiecePlacement>();
     }
@@ -130,7 +130,7 @@ public class TangramDatabase : ScriptableObject
         {
             new TangramShapeDefinition
             {
-                shapeName = "GEMINI // İkiz Çekirdek",
+                shapeName = "NEBULA // İkiz Çekirdek",
                 pieces = new List<PiecePlacement>
                 {
                     // Alt büyük üçgen: (-2,-2), (2,-2), (0,0)
@@ -151,7 +151,7 @@ public class TangramDatabase : ScriptableObject
             },
             new TangramShapeDefinition
             {
-                shapeName = "GEMINI // İkiz Kule",
+                shapeName = "NEBULA // İkiz Kule",
                 pieces = new List<PiecePlacement>
                 {
                     new PiecePlacement { kind = PieceKind.BigTriangle1, position = new Vector2(0f, -1f), rotation = 0f },

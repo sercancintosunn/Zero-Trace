@@ -1,9 +1,6 @@
 using UnityEngine;
 
-/// <summary>
-/// Görüş konisi: mesafe + açı + duvar kontrolü. Muhafız da güvenlik kamerası da bunu kullanır.
-/// Hareketli karakterler (dinamik Rigidbody2D) görüşü kesmez; duvarlar ve kapılar keser.
-/// </summary>
+
 public class VisionSensor : MonoBehaviour
 {
     [SerializeField, Min(0f)] private float viewDistance = 6f;
@@ -57,7 +54,7 @@ public class VisionSensor : MonoBehaviour
         return true;
     }
 
-    /// <summary>Verilen yönde görüşü kesen ilk engele kadarki mesafe (koni çizimi için).</summary>
+
     public float GetVisibleDistance(Vector2 direction, float maxDistance)
     {
         int count = Physics2D.Raycast(Origin, direction, solidFilter, hits, maxDistance);

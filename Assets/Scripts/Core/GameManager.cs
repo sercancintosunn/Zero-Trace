@@ -2,11 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// Bölümün genel durumu: oynanıyor, hack ekranı, duraklatıldı, bölüm bitti ya da oyun bitti.
-/// Oynanmıyorken oyun zamanı durur (Time.timeScale = 0): muhafızlar ve kameralar bekler.
-/// Her bölümde sınırlı yakalanma hakkı vardır; bitince "Oyun Bitti".
-/// </summary>
 public class GameManager : MonoBehaviour
 {
     public enum GameState { Playing, Hacking, Paused, LevelComplete, GameOver, Briefing, Intro, Outro, Ending, Respawning }
@@ -21,14 +16,13 @@ public class GameManager : MonoBehaviour
     public bool IsPlaying => State == GameState.Playing;
     public bool IsCutscene => State == GameState.Intro || State == GameState.Outro;
 
-    /// <summary>Veritabanındaki son bölüm mü (final seçimi burada yapılır).</summary>
     public bool IsFinalLevel => LevelDatabase.Instance != null && LevelIndex >= 0 && LevelIndex == LevelDatabase.Instance.levels.Length - 1;
     public bool DataCopied { get; private set; }
     public float LevelTime { get; private set; }
     public int Lives { get; private set; }
     public int MaxLives => maxLives;
 
-    /// <summary>Bu bölümün LevelDatabase'teki sırası (-1 = listede yok).</summary>
+
     public int LevelIndex { get; private set; } = -1;
 
     public string LevelName
@@ -49,7 +43,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Aynı bölüm yeniden başlatılınca (Tekrar Dene) brifing ve giriş animasyonu tekrar oynatılmasın.
+
     private static string lastBriefedScene;
     private static string lastIntroScene;
 
@@ -74,7 +68,7 @@ public class GameManager : MonoBehaviour
     public event Action<GameState> StateChanged;
     public event Action DataCopiedChanged;
 
-    /// <summary>Sahnede GameManager yoksa her şey "oynanıyor" kabul edilir.</summary>
+
     public static bool InputAllowed => Instance == null || Instance.IsPlaying;
 
     private void Awake()
@@ -100,14 +94,14 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
 
-        // Güvence: bölümde kontrol noktası yöneticisi yoksa yakalanınca oyuncu yerinde kalır. Kendimiz kuralım.
+
         if (FindFirstObjectByType<CheckpointManager>(FindObjectsInactive.Include) == null)
         {
             Debug.LogWarning("GameManager: sahnede CheckpointManager yoktu, otomatik eklendi.", this);
             new GameObject("Checkpoint Manager").AddComponent<CheckpointManager>();
         }
 
-        // Kontrol eğitimi ipuçları: her ipucu oyuncunun ilk karşılaştığı yerde bir kez gösterilir.
+     
         if (FindAnyObjectByType<TutorialHints>() == null) new GameObject("Tutorial Hints").AddComponent<TutorialHints>();
 
         string scene = SceneManager.GetActiveScene().name;
@@ -127,7 +121,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    /// <summary>Brifing ekranındaki "Görevi Başlat".</summary>
+
     public void FinishBriefing()
     {
         if (State != GameState.Briefing) return;
@@ -139,7 +133,6 @@ public class GameManager : MonoBehaviour
         SetState(GameState.Playing);
     }
 
-    /// <summary>Bölüm başındaki asansörle geliş ara sahnesini başlatır.</summary>
     public void BeginIntro()
     {
         lastIntroScene = SceneManager.GetActiveScene().name;
@@ -148,13 +141,12 @@ public class GameManager : MonoBehaviour
         else SetState(GameState.Playing);
     }
 
-    /// <summary>Asansör girişi bitince (ya da geçilince) kontrolü oyuncuya verir.</summary>
+
     public void FinishIntro()
     {
         if (State == GameState.Intro) SetState(GameState.Playing);
     }
 
-    /// <summary>Çıkış asansörüne biniş ara sahnesini başlatır (süre durur, oyuncu korunur).</summary>
     public void BeginOutro()
     {
         if (State == GameState.Playing) SetState(GameState.Outro);
@@ -190,7 +182,7 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log($"BÖLÜM TAMAMLANDI. Süre: {LevelTime:F1} sn");
         SaveData.MarkCompleted(LevelIndex, LevelTime);
-        // Son bölüm: normal bölüm sonu yerine final seçimi (ZERO'yu sil ya da birleştir).
+
         if (IsFinalLevel)
         {
             SetState(GameState.Ending);
@@ -212,7 +204,6 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        // 3 saniyelik ölüm ekranı: zaman durur, süre dolunca kontrol noktasında doğulur.
         SetState(GameState.Respawning);
         DeathScreen.Show(Lives, maxLives, FinishRespawn);
     }
@@ -234,7 +225,7 @@ public class GameManager : MonoBehaviour
 
     public void LoadMainMenu()
     {
-        lastBriefedScene = null; // menüden tekrar girilince brifing ve asansör girişi yeniden oynatılsın
+        lastBriefedScene = null; 
         lastIntroScene = null;
         LoadScene(MainMenuScene);
     }
