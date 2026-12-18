@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -15,10 +16,18 @@ public class ZeroComms : MonoBehaviour
 
     private const float CharsPerSecond = 38f;
     private const float MinGap = 7f;          // yorumlar arası en az süre (yakalanma hariç)
+    private const float PanelWidth = 760f;
+    private const float MinPanelHeight = 96f;
+    private const float MinReadDuration = 2.2f;
+    private const float SecondsPerChar = 0.05f;
+    private const int MaxQueueSize = 3;
 
     private TextMeshProUGUI label;
     private Image panel;
-    private Coroutine typing;
+    private RectTransform panelRect;
+    private Coroutine queueRoutine;
+    private readonly Queue<string> pending = new Queue<string>();
+    private string currentLine;
     private float lastSaid = -100f;
     private float hiddenSince = -1f;
     private bool hidingCommented, levelStartSaid;
@@ -133,35 +142,70 @@ public class ZeroComms : MonoBehaviour
     {
         if (string.IsNullOrEmpty(text)) return;
         if (!force && Time.unscaledTime - lastSaid < MinGap) return;
+        if (text == currentLine || pending.Contains(text)) return;
+
         lastSaid = Time.unscaledTime;
-        if (typing != null) StopCoroutine(typing);
-        typing = StartCoroutine(Type(text));
+        if (pending.Count >= MaxQueueSize)
+        {
+            if (!force) return;
+            pending.Dequeue();
+        }
+        pending.Enqueue(text);
+        if (queueRoutine == null) queueRoutine = StartCoroutine(ProcessQueue());
+    }
+
+    private IEnumerator ProcessQueue()
+    {
+        while (pending.Count > 0)
+        {
+            currentLine = pending.Dequeue();
+            yield return Type(currentLine);
+            currentLine = null;
+        }
+        queueRoutine = null;
     }
 
     private IEnumerator Type(string text)
     {
-        label.text = "<color=#3EC9E9>ZERO></color> " + text;
-        label.ForceMeshUpdate();
-        int total = label.textInfo.characterCount;
         label.maxVisibleCharacters = 0;
+        label.text = "<color=#3EC9E9>ZERO></color> " + text;
         SetAlpha(1f);
         panel.enabled = label.enabled = true;
 
-        for (int shown = 0; shown <= total; shown++)
-        {
-            label.maxVisibleCharacters = shown;
-            if (shown % 3 == 0) AudioManager.Play(SfxId.KeyPress, 0.25f, 1.4f);
-            yield return new WaitForSecondsRealtime(1f / CharsPerSecond);
-        }
+        label.ForceMeshUpdate(ignoreActiveState: true);
+        float preferredH = label.GetPreferredValues(label.text, PanelWidth - 36f, 0f).y;
+        panelRect.sizeDelta = new Vector2(PanelWidth, Mathf.Max(MinPanelHeight, preferredH + 32f));
+        LayoutRebuilder.ForceRebuildLayoutImmediate(panelRect);
+        label.ForceMeshUpdate(ignoreActiveState: true);
 
-        yield return new WaitForSecondsRealtime(2.2f + total * 0.04f);
+        int total = label.textInfo.characterCount;
+        if (total <= 0) total = text.Length + 6;
+
+        float elapsed = 0f;
+        int lastSfxChar = -1;
+        while (elapsed * CharsPerSecond < total)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            int shown = Mathf.Min(total, Mathf.FloorToInt(elapsed * CharsPerSecond));
+            label.maxVisibleCharacters = shown;
+            if (shown > lastSfxChar && shown % 3 == 0)
+            {
+                lastSfxChar = shown;
+                AudioManager.Play(SfxId.KeyPress, 0.25f, 1.4f);
+            }
+            yield return null;
+        }
+        label.maxVisibleCharacters = int.MaxValue;
+
+        float readDuration = Mathf.Max(MinReadDuration, 1.6f + total * SecondsPerChar);
+        yield return new WaitForSecondsRealtime(readDuration);
+
         for (float a = 1f; a > 0f; a -= Time.unscaledDeltaTime * 3f)
         {
             SetAlpha(a);
             yield return null;
         }
         panel.enabled = label.enabled = false;
-        typing = null;
     }
 
     private void SetAlpha(float a)
@@ -180,13 +224,14 @@ public class ZeroComms : MonoBehaviour
         var scaler = canvasGo.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.matchWidthOrHeight = 0.5f;
 
         var panelGo = new GameObject("Panel");
         panelGo.transform.SetParent(canvasGo.transform, false);
-        var rt = panelGo.AddComponent<RectTransform>();
-        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 0f);
-        rt.anchoredPosition = new Vector2(32f, 32f);
-        rt.sizeDelta = new Vector2(760f, 96f);
+        panelRect = panelGo.AddComponent<RectTransform>();
+        panelRect.anchorMin = panelRect.anchorMax = panelRect.pivot = new Vector2(0f, 0f);
+        panelRect.anchoredPosition = new Vector2(32f, 32f);
+        panelRect.sizeDelta = new Vector2(PanelWidth, MinPanelHeight);
         panel = panelGo.AddComponent<Image>();
         panel.color = new Color(0.02f, 0.03f, 0.06f, 0.78f);
         panel.raycastTarget = false;
@@ -202,6 +247,7 @@ public class ZeroComms : MonoBehaviour
         label.color = new Color(0.75f, 0.95f, 0.9f);
         label.alignment = TextAlignmentOptions.MidlineLeft;
         label.textWrappingMode = TextWrappingModes.Normal;
+        label.overflowMode = TextOverflowModes.Overflow;
         label.raycastTarget = false;
 
         panel.enabled = label.enabled = false;

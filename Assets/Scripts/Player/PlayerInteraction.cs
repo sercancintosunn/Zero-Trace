@@ -17,10 +17,12 @@ public class PlayerInteraction : MonoBehaviour
     public IInteractable Focused { get; private set; }
 
     private PlayerHiding hiding;
+    private PlayerSitting sitting;
 
     private void Awake()
     {
         hiding = GetComponent<PlayerHiding>();
+        sitting = GetComponent<PlayerSitting>();
     }
 
     private void Update()
@@ -35,6 +37,14 @@ public class PlayerInteraction : MonoBehaviour
         {
             SetFocus(null);
             if (keyboard != null && keyboard.eKey.wasPressedThisFrame) hiding.Unhide();
+            return;
+        }
+
+        // Otururken fizik kapalıdır; E yalnızca koltuktan kaldırır.
+        if (sitting != null && sitting.IsSitting)
+        {
+            SetFocus(null);
+            if (keyboard != null && keyboard.eKey.wasPressedThisFrame) sitting.StandUp();
             return;
         }
 

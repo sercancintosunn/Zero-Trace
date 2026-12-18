@@ -23,6 +23,7 @@ public class HUD : MonoBehaviour
     private PlayerInventory inventory;
     private PlayerInteraction interaction;
     private PlayerHiding hiding;
+    private PlayerSitting sitting;
     private Terminal terminal;
 
     private void Start()
@@ -33,6 +34,7 @@ public class HUD : MonoBehaviour
             inventory = player.GetComponent<PlayerInventory>();
             interaction = player.GetComponent<PlayerInteraction>();
             hiding = player.GetComponent<PlayerHiding>();
+            sitting = player.GetComponent<PlayerSitting>();
         }
         terminal = FindAnyObjectByType<Terminal>();
 
@@ -113,6 +115,7 @@ public class HUD : MonoBehaviour
         if (playing)
         {
             if (hiding != null && hiding.IsHidden) prompt = "Dolaptan çık";
+            else if (sitting != null && sitting.IsSitting) prompt = "Kalk";
             else if (interaction != null && interaction.Focused != null) prompt = interaction.Focused.Prompt;
         }
 

@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70786e0ae00b01f47ab7b6456da1365a, type: 3}
+  m_Name: TangramDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::TangramDatabase
+  activePreset: 1
+  settings:
+    pieceCount: 7
+    rotationStep: 45
+    snapGrid: 0.5
+    positionTolerance: 0.25
+    rotationTolerance: 10
+    overlapTolerance: 0.015
+    hintCount: 3
+    hintDuration: 3
+    allowFlip: 1
+  shapes:
+  - shapeName: "GEMINI // \u0130kiz \xC7ekirdek"
+    pieces:
+    - kind: 0
+      position: {x: 0, y: -1}
+      rotation: 0
+      flipped: 0
+    - kind: 1
+      position: {x: -1, y: 0}
+      rotation: 270
+      flipped: 0
+    - kind: 2
+      position: {x: 1.5, y: 1.5}
+      rotation: 180
+      flipped: 0
+    - kind: 3
+      position: {x: 0, y: 0.5}
+      rotation: 180
+      flipped: 0
+    - kind: 4
+      position: {x: 1.5, y: -1}
+      rotation: 90
+      flipped: 0
+    - kind: 5
+      position: {x: 1, y: 0}
+      rotation: 45
+      flipped: 0
+    - kind: 6
+      position: {x: -0.5, y: 1.5}
+      rotation: 0
+      flipped: 1
+  - shapeName: "GEMINI // \u0130kiz Kule"
+    pieces:
+    - kind: 0
+      position: {x: 0, y: -1}
+      rotation: 0
+      flipped: 0
+    - kind: 1
+      position: {x: -1, y: 0}
+      rotation: 270
+      flipped: 0
+    - kind: 2
+      position: {x: 0.5, y: 2.5}
+      rotation: 0
+      flipped: 0
+    - kind: 3
+      position: {x: 0, y: 0.5}
+      rotation: 180
+      flipped: 0
+    - kind: 4
+      position: {x: 1.5, y: -1}
+      rotation: 90
+      flipped: 0
+    - kind: 5
+      position: {x: 1, y: 0}
+      rotation: 45
+      flipped: 0
+    - kind: 6
+      position: {x: -0.5, y: 1.5}
+      rotation: 0
+      flipped: 1

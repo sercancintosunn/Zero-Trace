@@ -101,10 +101,17 @@ public class HackingScreen : MonoBehaviour
 
         onSolved = solvedCallback;
         panel.SetActive(true);
-        titleText.text = activePuzzle.Title;
-        instructionsText.text = activePuzzle.Instructions;
-        statusText.text = "BAĞLANTI BEKLENİYOR...";
-        statusText.color = new Color(0.6f, 1f, 0.7f);
+        bool customLayout = activePuzzle.UsesCustomLayout;
+        if (titleText != null) { titleText.gameObject.SetActive(!customLayout); titleText.text = activePuzzle.Title; }
+        if (instructionsText != null) { instructionsText.gameObject.SetActive(!customLayout); instructionsText.text = activePuzzle.Instructions; }
+        if (statusText != null)
+        {
+            statusText.gameObject.SetActive(!customLayout);
+            statusText.text = "BAĞLANTI BEKLENİYOR...";
+            statusText.color = new Color(0.6f, 1f, 0.7f);
+        }
+        var panelBg = panel.GetComponent<UnityEngine.UI.Image>();
+        if (panelBg != null) panelBg.enabled = !customLayout;
 
         foreach (HackingPuzzle p in puzzles) SetPuzzleVisible(p, p == activePuzzle);
         activePuzzle.Solved += HandleSolved;

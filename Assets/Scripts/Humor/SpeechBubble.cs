@@ -8,12 +8,21 @@ using UnityEngine;
 /// </summary>
 public class SpeechBubble : MonoBehaviour
 {
+    private struct QueuedBubble
+    {
+        public string text;
+        public Color color;
+        public float height;
+    }
+
     private const float CharsPerSecond = 45f;
     private const float FontSize = 2.6f;
     private const float MaxWidth = 4.6f;
     private const float Padding = 0.14f;
+    private const int MaxQueuePerOwner = 2;
 
     private static readonly Dictionary<Transform, SpeechBubble> active = new Dictionary<Transform, SpeechBubble>();
+    private static readonly Dictionary<Transform, Queue<QueuedBubble>> queues = new Dictionary<Transform, Queue<QueuedBubble>>();
     private static Material unlit;
 
     /// <summary>
@@ -39,6 +48,7 @@ public class SpeechBubble : MonoBehaviour
     private SpriteRenderer back, border, tail;
     private float shownAt, duration;
     private int totalChars;
+    private string currentText;
 
     /// <summary>Şu an bu karakter konuşuyor mu?</summary>
     public static bool IsSpeaking(Transform who) => who != null && active.TryGetValue(who, out var b) && b != null;
@@ -46,8 +56,28 @@ public class SpeechBubble : MonoBehaviour
     public static void Show(Transform who, string text, Color textColor, float height = 1.35f)
     {
         if (who == null || string.IsNullOrEmpty(text)) return;
-        if (active.TryGetValue(who, out SpeechBubble old) && old != null) Destroy(old.gameObject);
 
+        if (active.TryGetValue(who, out SpeechBubble current) && current != null)
+        {
+            if (current.currentText == text) return;
+            if (!queues.TryGetValue(who, out Queue<QueuedBubble> q))
+            {
+                q = new Queue<QueuedBubble>();
+                queues[who] = q;
+            }
+            if (q.Count < MaxQueuePerOwner)
+            {
+                foreach (var item in q) if (item.text == text) return;
+                q.Enqueue(new QueuedBubble { text = text, color = textColor, height = height });
+            }
+            return;
+        }
+
+        Spawn(who, text, textColor, height);
+    }
+
+    private static void Spawn(Transform who, string text, Color textColor, float height)
+    {
         var go = new GameObject("SpeechBubble");
         var bubble = go.AddComponent<SpeechBubble>();
         bubble.Build(who, text, textColor, height);
@@ -59,6 +89,7 @@ public class SpeechBubble : MonoBehaviour
     private void Build(Transform who, string text, Color textColor, float height)
     {
         owner = who;
+        currentText = text;
         offset = new Vector3(0f, height, 0f);
 
         border = NewQuad("Border", new Color(0.04f, 0.04f, 0.08f, 1f), 40);
@@ -78,10 +109,13 @@ public class SpeechBubble : MonoBehaviour
         label.sortingOrder = 42;
         label.ForceMeshUpdate();
 
-        // Balonu metnin gerçek boyutuna göre kur.
+        // Balonu metnin gerçek boyutuna göre kur (sığma payıyla ki son harfler kırpılmasın).
         Vector2 size = label.GetRenderedValues(false);
-        size.x = Mathf.Min(size.x, MaxWidth);
-        label.rectTransform.sizeDelta = new Vector2(size.x + 0.02f, size.y + 0.02f);
+        size.x = Mathf.Min(size.x + 0.16f, MaxWidth);
+        size.y += 0.10f;
+        label.rectTransform.sizeDelta = size;
+        label.ForceMeshUpdate();
+
         Vector2 box = size + Vector2.one * Padding * 2f;
         back.transform.localScale = new Vector3(box.x * 32f, box.y * 32f, 1f);
         border.transform.localScale = new Vector3((box.x + 0.0625f) * 32f, (box.y + 0.0625f) * 32f, 1f);
@@ -94,7 +128,9 @@ public class SpeechBubble : MonoBehaviour
         totalChars = label.textInfo.characterCount;
         label.maxVisibleCharacters = 0;
         shownAt = Time.unscaledTime;
-        duration = 1.6f + totalChars / CharsPerSecond + totalChars * 0.035f;
+        float typeDuration = totalChars / CharsPerSecond;
+        float readDuration = Mathf.Max(1.8f, 1.1f + totalChars * 0.045f);
+        duration = typeDuration + readDuration;
         LateUpdate();
     }
 
@@ -137,9 +173,22 @@ public class SpeechBubble : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (owner != null && active.TryGetValue(owner, out var b) && b == this) active.Remove(owner);
+        if (owner != null && active.TryGetValue(owner, out var b) && b == this)
+        {
+            active.Remove(owner);
+            if (owner.gameObject.activeInHierarchy && queues.TryGetValue(owner, out var q) && q.Count > 0)
+            {
+                QueuedBubble next = q.Dequeue();
+                Spawn(owner, next.text, next.color, next.height);
+            }
+        }
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() { active.Clear(); unlit = null; }
+    private static void ResetStatics()
+    {
+        active.Clear();
+        queues.Clear();
+        unlit = null;
+    }
 }

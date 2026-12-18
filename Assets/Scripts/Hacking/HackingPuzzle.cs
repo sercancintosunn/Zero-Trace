@@ -8,8 +8,10 @@ public enum PuzzleType
     Password,   // Bölüm 2: şifre parçaları
     Binary,     // Bölüm 3: ikili desen
     CodeOrder,  // Bölüm 4: kod satırlarını sıralama
-    LogicCircuit, // Bölüm 5: mantık devresi
+    LogicCircuit, // Bölüm 5 (yedek / eski): mantık devresi
     SignalRoute,  // Bölüm 6: sinyal yolu (final)
+    GeminiNodeLink, // Bölüm 5 (önceki yedek): ikiz düğüm matrisi
+    Tangram,      // Bölüm 5 (aktif): klasik 7 parçalı tangram
 }
 
 /// <summary>
@@ -38,6 +40,9 @@ public abstract class HackingPuzzle : MonoBehaviour
 
     /// <summary>Başlığın altındaki nasıl oynanır yazısı.</summary>
     public abstract string Instructions { get; }
+
+    /// <summary>Kendi tam-panel yerleşimini kuran bulmacalar için true (HackingScreen genel başlıklarını gizler).</summary>
+    public virtual bool UsesCustomLayout => false;
 
     /// <summary>Bulmacayı verilen ayarla sıfırdan kurar.</summary>
     public void Begin(string config)

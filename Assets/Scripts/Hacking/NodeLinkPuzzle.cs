@@ -15,13 +15,13 @@ public class NodeLinkPuzzle : HackingPuzzle
     public override string Title => "TERMİNAL // DÜĞÜM BAĞLAMA";
     public override string Instructions => "Aynı renkteki düğümleri fareyle sürükleyerek bağla. Hatlar kesişemez.\nESC: çık";
 
-    [SerializeField] private RectTransform gridRoot;
-    [SerializeField] private Sprite nodeSprite;
-    [SerializeField, Min(20f)] private float cellSize = 88f;
-    [SerializeField, Min(0f)] private float cellGap = 6f;
-    [SerializeField] private Color emptyColor = new Color(0.08f, 0.12f, 0.1f, 1f);
+    [SerializeField] protected RectTransform gridRoot;
+    [SerializeField] protected Sprite nodeSprite;
+    [SerializeField, Min(20f)] protected float cellSize = 88f;
+    [SerializeField, Min(0f)] protected float cellGap = 6f;
+    [SerializeField] protected Color emptyColor = new Color(0.08f, 0.12f, 0.1f, 1f);
 
-    private static readonly Dictionary<char, Color> Palette = new Dictionary<char, Color>
+    protected static readonly Dictionary<char, Color> Palette = new Dictionary<char, Color>
     {
         { 'R', new Color(1f, 0.25f, 0.3f) }, { 'G', new Color(0.2f, 1f, 0.45f) },
         { 'B', new Color(0.25f, 0.55f, 1f) }, { 'Y', new Color(1f, 0.9f, 0.2f) },
@@ -29,13 +29,13 @@ public class NodeLinkPuzzle : HackingPuzzle
         { 'O', new Color(1f, 0.6f, 0.15f) }, { 'W', new Color(0.9f, 0.9f, 0.9f) }
     };
 
-    private int width;
-    private int height;
-    private char[,] nodes;                 // '\0' = düğüm yok
-    private readonly Dictionary<char, List<Vector2Int>> paths = new Dictionary<char, List<Vector2Int>>();
-    private Image[,] cellImages;
-    private Image[,] nodeImages;
-    private char activeColor;              // '\0' = çizim yok
+    protected int width;
+    protected int height;
+    protected char[,] nodes;                 // '\0' = düğüm yok
+    protected readonly Dictionary<char, List<Vector2Int>> paths = new Dictionary<char, List<Vector2Int>>();
+    protected Image[,] cellImages;
+    protected Image[,] nodeImages;
+    protected char activeColor;              // '\0' = çizim yok
 
     public int Width => width;
     public int Height => height;
@@ -132,7 +132,7 @@ public class NodeLinkPuzzle : HackingPuzzle
     }
 
     /// <summary>Çizilen hattı komşu kareye uzatır.</summary>
-    public void ExtendPath(Vector2Int cell)
+    public virtual void ExtendPath(Vector2Int cell)
     {
         if (activeColor == '\0' || IsSolved || !InBounds(cell)) return;
 
@@ -165,12 +165,14 @@ public class NodeLinkPuzzle : HackingPuzzle
         else AudioManager.Play(SfxId.HackNode, 0.25f, 1f + path.Count * 0.03f);
     }
 
-    public void EndPath()
+    public virtual void EndPath()
     {
         if (activeColor == '\0') return;
         activeColor = '\0';
-        if (AllConnected()) MarkSolved();
+        if (CanSolve()) MarkSolved();
     }
+
+    protected virtual bool CanSolve() => AllConnected();
 
     public bool IsConnected(char color)
     {
@@ -189,7 +191,7 @@ public class NodeLinkPuzzle : HackingPuzzle
         return paths.Count > 0;
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         Mouse mouse = Mouse.current;
         if (mouse != null && mouse.leftButton.wasReleasedThisFrame) EndPath();
@@ -222,7 +224,7 @@ public class NodeLinkPuzzle : HackingPuzzle
         if (index >= 0) path.RemoveRange(index, path.Count - index);
     }
 
-    private void Refresh()
+    protected virtual void Refresh()
     {
         for (int y = 0; y < height; y++)
         {
